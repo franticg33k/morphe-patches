@@ -1,3 +1,9 @@
+## [1.8.0-dev.2](https://github.com/franticg33k/morphe-patches/compare/v1.8.0-dev.1...v1.8.0-dev.2) (2026-11-29)
+
+### ✨ New Features
+
+* **monitorcontrol:** add ZV-E10 support patch for 3.1.0 ([115699f](https://github.com/franticg33k/morphe-patches/commit/115699f7a086abda9f09f351be05eb7b0614540f))
+
 ## [1.8.0-dev.1](https://github.com/franticg33k/morphe-patches/compare/v1.7.3-dev.1...v1.8.0-dev.1) (2026-11-29)
 
 ### ✨ New Features
