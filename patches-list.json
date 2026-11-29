@@ -787,6 +787,32 @@
     },
     {
       "name": "Unlock Premium",
+      "description": "Unlocks the Creators' Cloud paid features in Monitor & Control (Basic and Premium plans): Snapshot, Image overlay, EL Zone, HDMI/UVC output, and the framing-preset expansion (2 -> 10 presets). Entitlement is a purely local decision: the app caches the purchased product id and maps it to a plan, then asks that plan whether it contains a feature constant. The patch turns on the app's own 'sonyAccount.forceActiveSubscription' config switch (so the plan resolves to PREMIUM and the Account screen shows an active plan) and makes the single feature-gate method answer true for every feature.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "jp.co.sony.playmemoriesmobile.proremote",
+          "name": "Monitor & Control",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#212121",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "3.1.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock Premium",
       "description": "Forces the premium entitlement in Native Camera. Premium status is a local 'is_premium' SharedPreferences flag (in the 'rawcam_prefs' file) read on cold start into a StateFlow. Unlocks RAW DNG, 10-bit/HLG/UHDR video, custom boosted modes and the sub-40-Mbps bitrate cap. It also neutralizes PairIP's Play Store licensing (fired from both Application.attachBaseContext and LicenseContentProvider.onCreate, so a repacked copy no longer gets bounced to the Play Store paywall at launch).",
       "default": true,
       "dependencies": [],
