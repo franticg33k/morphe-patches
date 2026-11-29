@@ -5,7 +5,7 @@ A collection of [Morphe](https://morphe.software) patches for apps I use.
 ## Patches
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.7.3-dev.1](https://github.com/franticg33k/morphe-patches/releases/tag/v1.7.3-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;37 patches total
+> **[v1.8.0-dev.1](https://github.com/franticg33k/morphe-patches/releases/tag/v1.8.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;38 patches total
 <details open>
 <summary>📦 Nepalipatro&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -185,6 +185,21 @@ A collection of [Morphe](https://morphe.software) patches for apps I use.
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Unlock Premium](#unlock-premium) | Unlocks Karobar's premium features by editing the Dart AOT snapshot (lib/arm64-v8a/libapp.so). Forces UserModelExtension.hasPremiumAccess and UserModelExtension.isPaidUser to return true, and keeps the post-login "subscription expired" sheet from firing on an expired account. Client-side only: features the backend enforces still hit their server-side limits. |  |
+
+</details>
+
+<details open>
+<summary>📦 Monitor & Control&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 3.1.0 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Unlock Premium](#unlock-premium) | Unlocks the Creators' Cloud paid features in Monitor & Control (Basic and Premium plans): Snapshot, Image overlay, EL Zone, HDMI/UVC output, and the framing-preset expansion (2 -> 10 presets). Entitlement is a purely local decision: the app caches the purchased product id and maps it to a plan, then asks that plan whether it contains a feature constant. The patch turns on the app's own 'sonyAccount.forceActiveSubscription' config switch (so the plan resolves to PREMIUM and the Account screen shows an active plan) and makes the single feature-gate method answer true for every feature. |  |
 
 </details>
 

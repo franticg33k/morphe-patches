@@ -1,3 +1,9 @@
+## [1.8.0-dev.1](https://github.com/franticg33k/morphe-patches/compare/v1.7.3-dev.1...v1.8.0-dev.1) (2026-11-29)
+
+### ✨ New Features
+
+* **monitorcontrol:** unlock premium features on 3.1.0 ([da9e224](https://github.com/franticg33k/morphe-patches/commit/da9e224822b7245464f538417e4b8a02a5556426))
+
 ## [1.7.3-dev.1](https://github.com/franticg33k/morphe-patches/compare/v1.7.2...v1.7.3-dev.1) (2026-11-23)
 
 ### 🐛 Bug Fixes
