@@ -16,6 +16,11 @@ updates:
     ignore:
       - dependency-name: "conventional-changelog-conventionalcommits"
         update-types: ["version-update:semver-major"]
+      # gradle-semantic-release-plugin 1.10.3 (latest) peers to
+      # semantic-release ^24 || ^25; a major bump makes `npm install` fail
+      # with ERESOLVE before the release step runs.
+      - dependency-name: "semantic-release"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: gradle
     labels: []
