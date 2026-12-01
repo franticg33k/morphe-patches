@@ -1,3 +1,21 @@
+## [1.8.0-dev.2](https://github.com/franticg33k/morphe-patches/compare/v1.8.0-dev.1...v1.8.0-dev.2) (2026-11-29)
+
+### ✨ New Features
+
+* **monitorcontrol:** add ZV-E10 support patch for 3.1.0 ([115699f](https://github.com/franticg33k/morphe-patches/commit/115699f7a086abda9f09f351be05eb7b0614540f))
+
+## [1.8.0-dev.1](https://github.com/franticg33k/morphe-patches/compare/v1.7.3-dev.1...v1.8.0-dev.1) (2026-11-29)
+
+### ✨ New Features
+
+* **monitorcontrol:** unlock premium features on 3.1.0 ([da9e224](https://github.com/franticg33k/morphe-patches/commit/da9e224822b7245464f538417e4b8a02a5556426))
+
+## [1.7.3-dev.1](https://github.com/franticg33k/morphe-patches/compare/v1.7.2...v1.7.3-dev.1) (2026-11-23)
+
+### 🐛 Bug Fixes
+
+* **karobar:** re-anchor premium unlock on 7.9.0 ([513f41d](https://github.com/franticg33k/morphe-patches/commit/513f41d57859978280e890913ec7d31c2cc8d9b3))
+
 ## [1.7.2](https://github.com/franticg33k/morphe-patches/compare/v1.7.1...v1.7.2) (2026-11-03)
 
 ### 🐛 Bug Fixes

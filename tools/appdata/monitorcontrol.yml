@@ -1,0 +1,170 @@
+# Monitor & Control (jp.co.sony.playmemoriesmobile.proremote) - fingerprint set.
+#
+# Mirrors patches/src/main/kotlin/app/franticg33k/patches/monitorcontrol/premium/Fingerprints.kt
+# Verified against 3.1.0 (versionCode 21). Analysis: docs/monitorcontrol-premium-analysis.md
+#
+# The whole entitlement system is R8-obfuscated (`jo`, `ho`, `eo`, `io`, `go` in 3.1.0) and those
+# single/double-letter names rotate on every build. Nothing below pins an obfuscated class or
+# method name in the KOTLIN fingerprints:
+#   * the class fingerprint anchors on the HandlerThread name "SubscriptionUtil" plus one of the
+#     five Play/App-Store product ids, both of which live in the class' static initialiser;
+#   * the feature-gate fingerprint is scoped to that class by shape (static, (?)Z, single enum
+#     parameter, body ends in List.contains);
+#   * the force-subscription fingerprint anchors on the app's own config keys.
+#
+# The `definingClass:` / `method:` / `parameters:` values recorded here are what those anchors
+# resolve to in 3.1.0 ONLY. If a future release reshuffles them, this file fails while the patch
+# still applies - re-pin this file, not the patch.
+
+package: jp.co.sony.playmemoriesmobile.proremote
+appName: Monitor & Control
+version: "3.1.0"
+pinnedVersions: ["3.1.0"]
+extracted: apks/extracted/monitorcontrol
+
+fingerprints:
+  # Class-level: Ljo; (SubscriptionUtil). "SubscriptionUtil" is the HandlerThread name created in
+  # <clinit>; "monitorctl-premium-1m" is one of the five product ids mapped to a plan there. Both
+  # are unique in the dex set. Feeds PremiumFeatureCheckFingerprint below.
+  - name: SubscriptionUtilClassFingerprint
+    classLevel: true
+    strings: [SubscriptionUtil, monitorctl-premium-1m]
+    note: >-
+      classLevel means this resolves a CLASS, not a method. 3.1.0: Ljo;
+
+  # Ljo;->d(Leo;)Z - the single feature gate. Every premium call site (Snapshot, Image overlay,
+  # EL Zone, HDMI/UVC, framing-preset expansion) funnels through this one static method, which is
+  # "does the current plan's feature list contain this enum constant". Prepending
+  # `const/4 v0, 0x1 / return v0` unlocks all of them at once.
+  - name: PremiumFeatureCheckFingerprint
+    classFingerprint: SubscriptionUtilClassFingerprint
+    definingClass: "Ljo;"
+    method: "d"
+    returnType: "Z"
+    parameters: ["Leo;"]
+    note: >-
+      3.1.0: Ljo;->d(Leo;)Z. Leo is the obfuscated feature enum
+      (FRAMING_PRESET_EXPANSION, HDMI_UVC, SNAPSHOT, OVERLAY, EL_ZONE).
+
+  # Lbe;->k()Z - the app's own `sonyAccount.forceActiveSubscription` config switch, read from
+  # assets/config.json by BaseApplication.onCreate. Forcing it true makes Ljo;->c() return
+  # ProductInfo(PREMIUM, 1), which is what the feature gate consults. Anchor is the config key
+  # pair plus the log line, all three in the same body; the method takes no parameters.
+  - name: ForceActiveSubscriptionFingerprint
+    definingClass: "Lbe;"
+    method: "k"
+    returnType: "Z"
+    parameters: []
+    strings: [sonyAccount, forceActiveSubscription, "isSonyAccountForceActiveSubscription="]
+    note: >-
+      3.1.0: Lbe;->k()Z. Read the JSON at sonyAccount.forceActiveSubscription; also logged.
+
+  # ---- ZV-E10 support (patches/.../monitorcontrol/zve10/Fingerprints.kt) ----------------------
+  # Every anchor is a log literal; resolved on 3.1.0 only, names recorded for re-pinning.
+  - name: SessionInitFingerprint
+    definingClass: "Len;"
+    method: "i"
+    strings:
+      - "onInitialized -> FAILED[Unsupported Camera][FollowFocusPositionSetting not supported. Model:{}]"
+      - "operation[SDIO_GetShutterInformation] is unsupported."
+    note: >-
+      3.1.0: Len;->i(Lkp0;)V. P1 forces the follow-focus gate true; P2 guards the call to
+      Lmp0;->K (SDIO_GetDisplayStringList) with the operations-supported probe Lkn;->R(Lg01;)Z.
+
+  - name: DisplayStringRequestFingerprint
+    definingClass: "Lmp0;"
+    method: "K"
+    strings: [mDisplayStringListCallback]
+    note: "3.1.0: Lmp0;->K(Lly0;Lsp0;)V. Sends SDIO_GetDisplayStringList (0x9215); only its call site is edited."
+
+  - name: LiveViewPollerStopFingerprint
+    definingClass: "La92;"
+    method: "K"
+    strings: [stopDownloadTimer]
+    note: "3.1.0: La92;->K()V. Resolves the live-view poller class."
+
+  - name: LiveViewStatusUpdateFingerprint
+    classFingerprint: LiveViewPollerStopFingerprint
+    definingClass: "La92;"
+    method: "t"
+    returnType: "V"
+    parameters: ["Ljava/util/LinkedHashMap;"]
+    note: "3.1.0: La92;->t(Ljava/util/LinkedHashMap;)V. P3 restarts the download timer after a status change."
+
+  - name: LiveViewRequestFingerprint
+    definingClass: "Lan;"
+    method: "e0"
+    strings: [startDownloadTimer]
+    note: "3.1.0: Lan;->e0(Lem2;Z)V. Source of the poller's enabled-check (J) and TimerTask class (Ltp;)."
+
+  - name: MonitorHeaderModeFingerprint
+    definingClass: "Lis2;"
+    method: "I2"
+    returnType: "V"
+    parameters: ["Z", "Ljp/co/sony/playmemoriesmobile/proremote/data/globaldata/classes/ScreenScalingStatus;", "Z"]
+    note: >-
+      3.1.0: Lis2;->I2(ZLScreenScalingStatus;Z)V, upstream MonitorUiController.C4. P5 forces p1
+      (still-mode header: opaque background, DISP hidden) false.
+
+  - name: StillModeOverlayFingerprint
+    classFingerprint: MonitorHeaderModeFingerprint
+    definingClass: "Lis2;"
+    method: "J2"
+    returnType: "V"
+    parameters: ["Z", "Z", "Lxc3;", "Z"]
+    note: >-
+      3.1.0: Lis2;->J2(ZZLxc3;Z)V, upstream R6/h0.vb. Sets info_switch_movie_mode on the overlay
+      shown over the live view; called only from Lfm2;->q1 (exposure-program status) with
+      p1 = !movieMode. Kotlin pins parameters as ("Z","Z","L","Z") prefixes. P4 forces p1 false.
+
+  - name: WheelPickerItemFingerprint
+    definingClass: "Lze4;"
+    method: "<init>"
+    returnType: "V"
+    parameters: ["Ljava/lang/Boolean;", "Ljava/lang/String;", "Ljava/lang/Integer;", "Ljava/lang/Boolean;"]
+    note: >-
+      3.1.0: Lze4;-><init>, upstream WheelPicker$e. WB preset icons come from Ldf4;->b()I which
+      returns 0 for presets without artwork. P6 maps icon 0 to null.
+
+  - name: ControlCodeEnumFingerprint
+    definingClass: "Lox0;"
+    method: "<clinit>"
+    strings: [MovieRec, MovieRecToggle, RemoteKeyUp]
+    note: "3.1.0: Lox0;-><clinit>. MovieRec = Lox0;->p (P7)."
+
+  - name: DevicePropertyEnumFingerprint
+    definingClass: "Lky0;"
+    method: "<clinit>"
+    strings: [MovieRecButtonToggleEnableStatus, ExposureProgramMode]
+    note: "3.1.0: Lky0;-><clinit>. ExposureProgramMode = Lky0;->s, MovieRecButtonToggleEnableStatus = Lky0;->w4 (P7)."
+
+  - name: SdkCameraFingerprint
+    definingClass: "Lya3;"
+    strings: ["<sAndQMode> FAILED[No switch target.({})]"]
+    note: >-
+      3.1.0: a method of Lya3; (the SDK camera class, extends Lgb3;). P7 edits Lya3;->z()Z and
+      Lya3;->A()Z (MovieRec down / down+up via Lwa3;->q(Lox0;Z)Z) and Lwa3;->O0()Z (recording
+      enabled); movie mode = Lwa3;->R(Lky0;) on ExposureProgramMode, Ldz0;->a(J), and the
+      extension's movie EnumSet (Ldz0;->w0 in 3.1.0).
+
+compiledLiterals:
+  - fingerprint: SubscriptionUtilClassFingerprint
+    literals: [SubscriptionUtil, monitorctl-premium-1m]
+  - fingerprint: ForceActiveSubscriptionFingerprint
+    literals: [sonyAccount, forceActiveSubscription, "isSonyAccountForceActiveSubscription="]
+  - fingerprint: SessionInitFingerprint
+    literals:
+      - "onInitialized -> FAILED[Unsupported Camera][FollowFocusPositionSetting not supported. Model:{}]"
+      - "operation[SDIO_GetShutterInformation] is unsupported."
+  - fingerprint: DisplayStringRequestFingerprint
+    literals: [mDisplayStringListCallback]
+  - fingerprint: LiveViewPollerStopFingerprint
+    literals: [stopDownloadTimer]
+  - fingerprint: LiveViewRequestFingerprint
+    literals: [startDownloadTimer]
+  - fingerprint: ControlCodeEnumFingerprint
+    literals: [MovieRec, MovieRecToggle, RemoteKeyUp]
+  - fingerprint: DevicePropertyEnumFingerprint
+    literals: [MovieRecButtonToggleEnableStatus, ExposureProgramMode]
+  - fingerprint: SdkCameraFingerprint
+    literals: ["<sAndQMode> FAILED[No switch target.({})]"]

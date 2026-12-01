@@ -5,7 +5,7 @@ A collection of [Morphe](https://morphe.software) patches for apps I use.
 ## Patches
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.7.2](https://github.com/franticg33k/morphe-patches/releases/tag/v1.7.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;37 patches total
+> **[v1.8.0-dev.2](https://github.com/franticg33k/morphe-patches/releases/tag/v1.8.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;39 patches total
 <details open>
 <summary>📦 Nepalipatro&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -184,7 +184,23 @@ A collection of [Morphe](https://morphe.software) patches for apps I use.
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Unlock Premium](#unlock-premium) | Patches Dart AOT-compiled libapp.so to unlock all premium features. Forces hasPremiumAccess and isPaidUser to always return true by NOPing their ARM64 conditional branch instructions. |  |
+| [Unlock Premium](#unlock-premium) | Unlocks Karobar's premium features by editing the Dart AOT snapshot (lib/arm64-v8a/libapp.so). Forces UserModelExtension.hasPremiumAccess and UserModelExtension.isPaidUser to return true, and keeps the post-login "subscription expired" sheet from firing on an expired account. Client-side only: features the backend enforces still hit their server-side limits. |  |
+
+</details>
+
+<details open>
+<summary>📦 Monitor & Control&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 3.1.0 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Unlock Premium](#unlock-premium) | Unlocks the Creators' Cloud paid features in Monitor & Control (Basic and Premium plans): Snapshot, Image overlay, EL Zone, HDMI/UVC output, and the framing-preset expansion (2 -> 10 presets). Entitlement is a purely local decision: the app caches the purchased product id and maps it to a plan, then asks that plan whether it contains a feature constant. The patch turns on the app's own 'sonyAccount.forceActiveSubscription' config switch (so the plan resolves to PREMIUM and the Account screen shows an active plan) and makes the single feature-gate method answer true for every feature. |  |
+| [ZV-E10 support](#zv-e10-support) | EXPERIMENTAL, static-only so far (not yet run on a device). Lets Monitor & Control connect to the Sony ZV-E10 and show its live view, ported from peiyuanix/zv-e10-monitor-control-patcher (written against app 3.0.1; re-derived here for 3.1.0's renamed code).<br><br>P1: stops rejecting cameras that do not report Follow Focus Position Setting (a Cinema Line feature) - the 'Unsupported Camera' result.<br>P2: sends SDIO_GetDisplayStringList only when the camera lists it. The ZV-E10 rejects it and the rejection poisons the session ('Failed to connect'); the app then gets an empty label list instead.<br>P3: starts the live-view frame download when LiveView Status turns 'enabled' after the player has asked for frames (the ZV-E10 reports it about a second late; the stock app only checks once, so the picture stays black).<br><br>P4: never covers the live view with the 'This app does not support operation in still image shooting modes' overlay.<br>P5: keeps the regular (transparent, DISP) monitor header in still modes instead of the opaque reduced one that covers the picture in full-screen landscape.<br>P6: white-balance presets without artwork (Flash, Fluorescent, C.Temp, Custom) show as text instead of crashing the picker (Resource ID #0x0).<br>P7: in still modes the record button is drawn disabled and pressing it does nothing (stock starts a movie). Movie mode is the app's own movie exposure-mode set.<br><br>Uninstall the original app first (different signing key). |  |
 
 </details>
 
