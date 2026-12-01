@@ -1,3 +1,9 @@
+## [1.8.0-dev.3](https://github.com/franticg33k/morphe-patches/compare/v1.8.0-dev.2...v1.8.0-dev.3) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* **ci:** keep semantic-release on 25.x for release workflow ([63cf7bc](https://github.com/franticg33k/morphe-patches/commit/63cf7bc24e784c55eb92d21e21e931dd75931e37))
+
 ## [1.8.0-dev.2](https://github.com/franticg33k/morphe-patches/compare/v1.8.0-dev.1...v1.8.0-dev.2) (2026-11-29)
 
 ### ✨ New Features
