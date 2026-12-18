@@ -52,8 +52,10 @@ object ProStateWriterFingerprint : Fingerprint(
 
 /**
  * PairIP is a commercial licensing SDK that ships deobfuscated (its R8 keep rules preserve these
- * names), so class + name + signature is the stable anchor here. Each fingerprint additionally
- * requires a distinctive const-string so it cannot bind to an unrelated same-named method.
+ * names), so class + name + signature is the stable anchor here. Where the string stays in the
+ * method itself it is kept as an extra anchor; 0.11.6's R8 moves `paywallintent` into the
+ * synthetic `lambda$startPaywallActivity$0`, so that fingerprint relies on the unique method
+ * name and `(Landroid/app/PendingIntent;)V` signature instead.
  */
 object PairipCheckLicenseFingerprint : Fingerprint(
     definingClass = PAIRIP_LICENSE_CLIENT,
@@ -76,7 +78,6 @@ object PairipStartPaywallActivityFingerprint : Fingerprint(
     name = "startPaywallActivity",
     returnType = "V",
     parameters = listOf("Landroid/app/PendingIntent;"),
-    strings = listOf("paywallintent"),
 )
 
 object PairipStartErrorDialogActivityFingerprint : Fingerprint(
