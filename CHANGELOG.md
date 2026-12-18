@@ -1,3 +1,9 @@
+## [1.8.2-dev.1](https://github.com/franticg33k/morphe-patches/compare/v1.8.1...v1.8.2-dev.1) (2026-12-18)
+
+### 🚀 Updated App Support
+
+* **fricam:** support Fricam 1.8.5 ([d5cc9d9](https://github.com/franticg33k/morphe-patches/commit/d5cc9d9a07334d2ea4c066bea2643dcc02c266ba))
+
 ## [1.8.1](https://github.com/franticg33k/morphe-patches/compare/v1.8.0...v1.8.1) (2026-12-01)
 
 ### 🐛 Bug Fixes
