@@ -14,8 +14,8 @@
 
 package: com.tgezginis.fricam
 appName: Fricam
-version: "1.7.4"
-pinnedVersions: ["1.6.5", "1.7.0", "1.7.4"]
+version: "1.8.5"
+pinnedVersions: ["1.6.5", "1.7.0", "1.7.4", "1.8.5"]
 extracted: apks/extracted/fricam
 
 fingerprints:
