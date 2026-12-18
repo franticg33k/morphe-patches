@@ -310,7 +310,7 @@ def _failure_reasons(result: dict) -> list[str]:
 
 
 def report(result: dict, *, label: str, loud: bool = True, reasons: bool = False) -> bool:
-    """Print a patcher result. Returns True if at least one patch applied."""
+    """Print a patcher result. Returns True only when a patch applied and none failed."""
     applied = _patch_names(result.get("appliedPatches", []))
     failed = _patch_names(result.get("failedPatches", []))
     ok(f"{label}: applied {len(applied)} patch(es)" + (f": {', '.join(applied)}" if applied else ""))
@@ -319,7 +319,7 @@ def report(result: dict, *, label: str, loud: bool = True, reasons: bool = False
         if reasons:
             for line in _failure_reasons(result):
                 info(line[:200])
-    return bool(applied)
+    return bool(applied) and not failed
 
 
 
@@ -328,12 +328,25 @@ def report(result: dict, *, label: str, loud: bool = True, reasons: bool = False
 # --------------------------------------------------------------------------------------
 
 
+def _patch_failure_message(result: dict, *, label: str) -> str:
+    applied = _patch_names(result.get("appliedPatches", []))
+    failed = _patch_names(result.get("failedPatches", []))
+    reasons = _failure_reasons(result)
+    detail = "; ".join(reasons[:5]) if reasons else "no patches applied"
+    if failed:
+        return f"{label}: patching failed ({len(applied)} applied, {len(failed)} did not apply): {detail}"
+    if not applied:
+        return f"{label}: patching failed: {detail}"
+    return f"{label}: patching failed"
+
+
 def patch_single(apk: Path, work: Path, out_dir: Path, mpp: Path, signing: Signing,
                  *, enable, disable, force) -> Path:
     raw = work / (apk.stem + ".patched-unsigned.apk")
     result = run_patch(apk, mpp, raw, work / "result-single.json",
                        enable=enable, disable=disable, force=force)
-    report(result, label=apk.name)
+    if not report(result, label=apk.name, reasons=True):
+        raise ToolError(_patch_failure_message(result, label=apk.name))
     if not raw.exists():
         raise ToolError("patcher produced no output; nothing to sign")
     out = out_dir / apk.name
@@ -521,6 +534,9 @@ def main(argv: list[str]) -> int:
         outputs = patch_split_set(splits, work, out_dir, mpp, signing,
                                   enable=args.enable, disable=args.disable, force=args.force)
         result = json.loads((work / "result-merged.json").read_text(encoding="utf-8"))
+
+    if not report(result, label="result", loud=False, reasons=True):
+        raise ToolError(_patch_failure_message(result, label="patch result"))
 
     manifest = write_manifest(out_dir, identity=identity, mpp=mpp, result=result,
                               outputs=outputs, signing=signing)

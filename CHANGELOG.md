@@ -1,3 +1,32 @@
+## [1.8.2-dev.3](https://github.com/franticg33k/morphe-patches/compare/v1.8.2-dev.2...v1.8.2-dev.3) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **nostalgiatv:** match startPaywallActivity without inline string ([0bb6176](https://github.com/franticg33k/morphe-patches/commit/0bb61766530a14476e5357d2a88a9718d1a2d254))
+
+### 🚀 Updated App Support
+
+* **nostalgiatv:** support NostalgiaTV 0.11.6 ([79e8b89](https://github.com/franticg33k/morphe-patches/commit/79e8b89759690c381ed622d5f909d18cb5669edd))
+
+## [1.8.2-dev.2](https://github.com/franticg33k/morphe-patches/compare/v1.8.2-dev.1...v1.8.2-dev.2) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **nativecamera:** use const/16 for premium setter argument ([e2f14a8](https://github.com/franticg33k/morphe-patches/commit/e2f14a85bbc49cd27feb738af6ee9c4caa804fa3))
+* **tools:** fail patch.py when patches did not apply ([02cf318](https://github.com/franticg33k/morphe-patches/commit/02cf318c3766f5a19933225e70519534f950eb1b))
+
+### 🚀 Updated App Support
+
+* **jellywatch:** support JellyWatch Admin 2.0.REV-1773 ([6aeb2ea](https://github.com/franticg33k/morphe-patches/commit/6aeb2ea522d27d61ff5d0588cb8538536723acd2))
+* **jellywatchtv:** support JellyWatch TV 1.0.REV-1280 ([ec1abdb](https://github.com/franticg33k/morphe-patches/commit/ec1abdbde78ebcb341e23c630934b70190c49875))
+* **nativecamera:** support Native Camera 1.4.8 ([f196df3](https://github.com/franticg33k/morphe-patches/commit/f196df3aa6f7861d6407d6abf5c81d63b4f51926))
+
+## [1.8.2-dev.1](https://github.com/franticg33k/morphe-patches/compare/v1.8.1...v1.8.2-dev.1) (2026-12-18)
+
+### 🚀 Updated App Support
+
+* **fricam:** support Fricam 1.8.5 ([d5cc9d9](https://github.com/franticg33k/morphe-patches/commit/d5cc9d9a07334d2ea4c066bea2643dcc02c266ba))
+
 ## [1.8.1](https://github.com/franticg33k/morphe-patches/compare/v1.8.0...v1.8.1) (2026-12-01)
 
 ### 🐛 Bug Fixes

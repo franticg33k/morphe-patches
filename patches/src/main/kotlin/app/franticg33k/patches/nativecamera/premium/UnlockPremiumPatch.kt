@@ -41,7 +41,7 @@ val unlockNativeCameraPremiumPatch = bytecodePatch(
         // unlock above.
         val setter = CameraViewModelSetPremiumFingerprint.methodOrNull
         if (setter != null) {
-            setter.addInstructions(0, "const/4 p1, 0x1")
+            setter.addInstructions(0, "const/16 p1, 0x1")
         }
 
         // Neutralize the PairIP Play Store license check at its source (return-void covers

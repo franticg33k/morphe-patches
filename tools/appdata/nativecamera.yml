@@ -12,8 +12,8 @@
 
 package: com.rawcam.app
 appName: Native Camera
-version: "1.4.5"
-pinnedVersions: ["1.4", "1.4.2", "1.4.4", "1.4.5"]
+version: "1.4.8"
+pinnedVersions: ["1.4", "1.4.2", "1.4.4", "1.4.5", "1.4.8"]
 extracted: apks/extracted/nativecamera
 
 fingerprints:
