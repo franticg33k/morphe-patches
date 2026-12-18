@@ -13,7 +13,7 @@
 
 package: com.jellywatch.app
 appName: JellyWatch Admin
-version: "2.0.REV-1758"
+version: "2.0.REV-1773"
 pinnedVersions: []
 extracted: apks/extracted/jellywatch
 
