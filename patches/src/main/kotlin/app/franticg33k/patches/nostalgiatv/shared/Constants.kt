@@ -16,6 +16,11 @@ object Constants {
                 isExperimental = false,
                 minSdk = null,
             ),
+            AppTarget(
+                version = "0.11.6",
+                isExperimental = false,
+                minSdk = null,
+            ),
         ),
     )
 }

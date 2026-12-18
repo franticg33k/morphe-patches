@@ -319,6 +319,13 @@
               "isExperimental": false,
               "minSdk": null,
               "description": null
+            },
+            {
+              "version": "0.11.6",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
             }
           ]
         }
@@ -902,6 +909,13 @@
           "targets": [
             {
               "version": "0.10.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "0.11.6",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
