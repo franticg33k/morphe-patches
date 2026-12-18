@@ -210,8 +210,8 @@ A collection of [Morphe](https://morphe.software) patches for apps I use.
 
 **🎯 Supported versions:**
 
-| 1.4 | 1.4.2 | 1.4.4 | 1.4.5 |
-| :---: | :---: | :---: | :---: |
+| 1.4 | 1.4.2 | 1.4.4 | 1.4.5 | 1.4.8 |
+| :---: | :---: | :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
