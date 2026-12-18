@@ -1,3 +1,13 @@
+## [1.8.2-dev.3](https://github.com/franticg33k/morphe-patches/compare/v1.8.2-dev.2...v1.8.2-dev.3) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **nostalgiatv:** match startPaywallActivity without inline string ([0bb6176](https://github.com/franticg33k/morphe-patches/commit/0bb61766530a14476e5357d2a88a9718d1a2d254))
+
+### 🚀 Updated App Support
+
+* **nostalgiatv:** support NostalgiaTV 0.11.6 ([79e8b89](https://github.com/franticg33k/morphe-patches/commit/79e8b89759690c381ed622d5f909d18cb5669edd))
+
 ## [1.8.2-dev.2](https://github.com/franticg33k/morphe-patches/compare/v1.8.2-dev.1...v1.8.2-dev.2) (2026-12-18)
 
 ### 🐛 Bug Fixes
