@@ -1,3 +1,9 @@
+## [1.8.3-dev.1](https://github.com/franticg33k/morphe-patches/compare/v1.8.2...v1.8.3-dev.1) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* **tools:** select the matching bundle when generating patches-list ([54f7e13](https://github.com/franticg33k/morphe-patches/commit/54f7e13a65802d4aff4ce45361c6561d46a3a030))
+
 ## [1.8.2](https://github.com/franticg33k/morphe-patches/compare/v1.8.1...v1.8.2) (2026-12-18)
 
 ### 🐛 Bug Fixes
