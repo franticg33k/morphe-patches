@@ -3,7 +3,7 @@
     python tools/desktop.py --setup            # fetch + verify the pinned jar
     python tools/desktop.py --which            # print the jar/java that will be used
     python tools/desktop.py --version          # ask the CLI itself
-    python tools/desktop.py run list-patches -p patches/build/libs/x.mpp
+    python tools/desktop.py run list-patches --patches patches/build/libs/x.mpp
 
 `morphe-desktop` is the thing that actually applies patches to an APK. Everything
 upstream of it in this repo (`intake.py`, `fingerprints.py`, `verify.py`) only proves a
@@ -64,9 +64,9 @@ MORPHE_REPO = "MorpheApp/morphe-desktop"
 
 #: The CLI version this repo's patches are authored and verified against. Bump this and
 #: PINNED_SHA256 together; both are checked, so a partial bump fails loudly.
-PINNED_VERSION = "1.18.1"
-PINNED_SHA256 = "1b506ab5f03d16a2f65026d5e0e1910d01fc1e2152f21eaeb44ed2f30856597b"
-PINNED_SIZE = 50_323_102
+PINNED_VERSION = "2.7.0"
+PINNED_SHA256 = "7d6a28a58bd772f80646f6c4aa3bf5fae7836ded0702705750a5bd5d6144b583"
+PINNED_SIZE = 50_116_635
 
 DESKTOP_DIR = TOOLS_DIR / ".morphe"
 JAR_NAME = f"morphe-desktop-{PINNED_VERSION}-all.jar"
@@ -320,7 +320,7 @@ def main(argv: list[str]) -> int:
     if args.command == "run":
         rest = [a for a in args.rest if a != "--"]
         if not rest:
-            raise ToolError("`run` needs arguments, e.g. `run list-patches -p x.mpp`")
+            raise ToolError("`run` needs arguments, e.g. `run list-patches --patches x.mpp`")
         return run_cli(rest, jar=jar).returncode
 
     if args.command is None:
