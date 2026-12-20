@@ -31,6 +31,11 @@ internal object Constants {
                 isExperimental = false,
                 minSdk = null,
             ),
+            AppTarget(
+                version = "2.45.0",
+                isExperimental = false,
+                minSdk = null,
+            ),
         ),
     )
 
@@ -50,6 +55,11 @@ internal object Constants {
             ),
             AppTarget(
                 version = "2.42.0",
+                isExperimental = false,
+                minSdk = null,
+            ),
+            AppTarget(
+                version = "2.45.0",
                 isExperimental = false,
                 minSdk = null,
             ),

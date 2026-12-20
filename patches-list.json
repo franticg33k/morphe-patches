@@ -57,6 +57,13 @@
               "isExperimental": false,
               "minSdk": null,
               "description": null
+            },
+            {
+              "version": "2.45.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
             }
           ]
         }
@@ -86,6 +93,13 @@
             },
             {
               "version": "2.42.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "2.45.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -459,6 +473,13 @@
             },
             {
               "version": "2.42.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "2.45.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,

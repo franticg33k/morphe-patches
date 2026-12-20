@@ -23,8 +23,8 @@ A collection of [Morphe](https://morphe.software) patches for apps I use.
 
 **🎯 Supported versions:**
 
-| 2.41.0 | 2.42.0 |
-| :---: | :---: |
+| 2.41.0 | 2.42.0 | 2.45.0 |
+| :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
