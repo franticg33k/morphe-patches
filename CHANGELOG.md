@@ -1,3 +1,12 @@
+## [1.8.3-dev.2](https://github.com/franticg33k/morphe-patches/compare/v1.8.3-dev.1...v1.8.3-dev.2) (2026-12-20)
+
+### 🚀 Updated App Support
+
+* **atlasphoto:** support Atlas Photo 2.9.5 ([d46d975](https://github.com/franticg33k/morphe-patches/commit/d46d9759e9d5478ab3149027ffb330bb11834f63))
+* **byair:** support byAir 2.45.0 ([5ef1fd3](https://github.com/franticg33k/morphe-patches/commit/5ef1fd366784a73f5d2f927141da54a20b6aa9ea))
+* **jellywatch:** support JellyWatch Admin 2.0.REV-1774 ([d317028](https://github.com/franticg33k/morphe-patches/commit/d31702858cbb3d1ae04f4099c7ea6d5d26b86dba))
+* **monitorcontrol:** support Monitor & Control 3.1.1 ([5f0fa04](https://github.com/franticg33k/morphe-patches/commit/5f0fa0475e1de836e4e1da7daa5733acb430056a))
+
 ## [1.8.3-dev.1](https://github.com/franticg33k/morphe-patches/compare/v1.8.2...v1.8.3-dev.1) (2026-12-19)
 
 ### 🐛 Bug Fixes
