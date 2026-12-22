@@ -71,11 +71,11 @@ val showRealPriceOnListsPatch = bytecodePatch(
     // `.method` must be read on a direct object reference inside the execute body - the
     // repo-wide pattern; a loop variable or nested lambda loses the context argument.
     // val v2Method = JustForYouV2ComponentFingerprint.method
-    swapIn(v2Method, PRICE_SWAPS[0])
+    // swapIn(v2Method, PRICE_SWAPS[0])
     // val v11Method = JustForYouV11ComponentFingerprint.method
-    swapIn(v11Method, PRICE_SWAPS[1])
+    // swapIn(v11Method, PRICE_SWAPS[1])
     // val rv2Method = RecommendJustForYouV2ComponentFingerprint.method
-    swapIn(rv2Method, PRICE_SWAPS[2])
+    // swapIn(rv2Method, PRICE_SWAPS[2])
 }
 
 private fun swapIn(method: MutableMethod, swap: PriceSwap) {
