@@ -78,8 +78,8 @@ val showRealPriceOnListsPatch = bytecodePatch(
 
     compatibleWith(COMPATIBILITY_DARAZ)
 
-    PriceSwapTileA.method.implementation!!.addInstruction(0, BuilderInstruction22c(Opcode.IGET_OBJECT, 0, 0, fieldRef(Lcom/lazada/android/component/recommendation/been/component/RecommendBaseComponent;, ITEM_PRICE)))
-    PriceSwapTileA.method.implementation!!.addInstruction(1, BuilderInstruction22c(Opcode.IPUT_OBJECT, 0, 0, fieldRef(Lcom/lazada/android/component/recommendation/been/component/JustForYouV2Component;, ITEM_DISCOUNT_PRICE)))
+    PriceSwapTileA.method.implementation!!.addInstruction(0, BuilderInstruction22c(Opcode.IGET_OBJECT, 0, 0, fieldRef("Lcom/lazada/android/component/recommendation/been/component/RecommendBaseComponent;", ITEM_PRICE)))
+    PriceSwapTileA.method.implementation!!.addInstruction(1, BuilderInstruction22c(Opcode.IPUT_OBJECT, 0, 0, fieldRef("Lcom/lazada/android/component/recommendation/been/component/JustForYouV2Component;", ITEM_DISCOUNT_PRICE)))
     PriceSwapTileA.method.implementation!!.addInstruction(2, BuilderInstruction10x(Opcode.RETURN_VOID))
 }
 
@@ -93,8 +93,8 @@ val showRealPriceOnListsV11Patch = bytecodePatch(
 
     compatibleWith(COMPATIBILITY_DARAZ)
 
-    PriceSwapTileB.method.implementation!!.addInstruction(0, BuilderInstruction22c(Opcode.IGET_OBJECT, 0, 0, fieldRef(Lcom/lazada/android/component/recommendation/been/component/RecommendBaseComponent;, ITEM_PRICE)))
-    PriceSwapTileB.method.implementation!!.addInstruction(1, BuilderInstruction22c(Opcode.IPUT_OBJECT, 0, 0, fieldRef(Lcom/lazada/android/component/recommendation/been/component/JustForYouV11Component;, ITEM_DISCOUNT_PRICE)))
+    PriceSwapTileB.method.implementation!!.addInstruction(0, BuilderInstruction22c(Opcode.IGET_OBJECT, 0, 0, fieldRef("Lcom/lazada/android/component/recommendation/been/component/RecommendBaseComponent;", ITEM_PRICE)))
+    PriceSwapTileB.method.implementation!!.addInstruction(1, BuilderInstruction22c(Opcode.IPUT_OBJECT, 0, 0, fieldRef("Lcom/lazada/android/component/recommendation/been/component/JustForYouV11Component;", ITEM_DISCOUNT_PRICE)))
     PriceSwapTileB.method.implementation!!.addInstruction(2, BuilderInstruction10x(Opcode.RETURN_VOID))
 }
 
@@ -108,8 +108,8 @@ val showRealPriceOnListsRecommendPatch = bytecodePatch(
 
     compatibleWith(COMPATIBILITY_DARAZ)
 
-    PriceSwapTileC.method.implementation!!.addInstruction(0, BuilderInstruction22c(Opcode.IGET_OBJECT, 0, 0, fieldRef(Lcom/lazada/android/recommend/been/component/RecommendBaseComponent;, ITEM_PRICE)))
-    PriceSwapTileC.method.implementation!!.addInstruction(1, BuilderInstruction22c(Opcode.IPUT_OBJECT, 0, 0, fieldRef(Lcom/lazada/android/recommend/been/component/JustForYouV2Component;, ITEM_DISCOUNT_PRICE)))
+    PriceSwapTileC.method.implementation!!.addInstruction(0, BuilderInstruction22c(Opcode.IGET_OBJECT, 0, 0, fieldRef("Lcom/lazada/android/recommend/been/component/RecommendBaseComponent;", ITEM_PRICE)))
+    PriceSwapTileC.method.implementation!!.addInstruction(1, BuilderInstruction22c(Opcode.IPUT_OBJECT, 0, 0, fieldRef("Lcom/lazada/android/recommend/been/component/JustForYouV2Component;", ITEM_DISCOUNT_PRICE)))
     PriceSwapTileC.method.implementation!!.addInstruction(2, BuilderInstruction10x(Opcode.RETURN_VOID))
 }
 
