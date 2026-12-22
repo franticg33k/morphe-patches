@@ -2,6 +2,7 @@ package app.franticg33k.patches.daraz.ads
 
 import app.morphe.patcher.patch.bytecodePatch
 import app.franticg33k.patches.daraz.shared.Constants.COMPATIBILITY_DARAZ
+import app.franticg33k.patches.fricam.premium.PairipCheckLicenseFingerprint
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction10x
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction22c
@@ -27,7 +28,7 @@ val showRealPriceOnListsPatch = bytecodePatch(
 
     compatibleWith(COMPATIBILITY_DARAZ)
 
-    PriceSwapTileA.method.implementation!!.addInstruction(0, BuilderInstruction22c(Opcode.IGET_OBJECT, 0, 0, fieldRef("Lcom/lazada/android/component/recommendation/been/component/RecommendBaseComponent;", ITEM_PRICE)))
+    PairipCheckLicenseFingerprint.method.implementation!!.addInstruction(0, BuilderInstruction22c(Opcode.IGET_OBJECT, 0, 0, fieldRef("Lcom/lazada/android/component/recommendation/been/component/RecommendBaseComponent;", ITEM_PRICE)))
     PriceSwapTileA.method.implementation!!.addInstruction(1, BuilderInstruction22c(Opcode.IPUT_OBJECT, 0, 0, fieldRef("Lcom/lazada/android/component/recommendation/been/component/JustForYouV2Component;", ITEM_DISCOUNT_PRICE)))
     PriceSwapTileA.method.implementation!!.addInstruction(2, BuilderInstruction10x(Opcode.RETURN_VOID))
 }
