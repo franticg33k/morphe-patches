@@ -106,9 +106,3 @@ object PdpPriceMaskGetPriceTextFingerprint : Fingerprint(
     returnType = "Ljava/lang/String;",
 )
 
-object PriceSwapTileAFingerprint : Fingerprint(
-    definingClass = "Lcom/pairip/licensecheck/LicenseClient;",
-    name = "checkLicense",
-    returnType = "V",
-    parameters = listOf("Landroid/content/Context;"),
-)
