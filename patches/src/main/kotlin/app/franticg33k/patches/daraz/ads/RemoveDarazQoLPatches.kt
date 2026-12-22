@@ -77,7 +77,7 @@ val showRealPriceOnListsPatch = bytecodePatch(
     compatibleWith(COMPATIBILITY_DARAZ)
 
     val method: MutableMethod = JustForYouV2ComponentFingerprint.method
-    swapIn(method, PRICE_SWAPS[0])
+    // swapIn(method, PRICE_SWAPS[0])
 }
 
 @Suppress("unused")
@@ -89,7 +89,7 @@ val showRealPriceOnListsV11Patch = bytecodePatch(
     compatibleWith(COMPATIBILITY_DARAZ)
 
     val method: MutableMethod = JustForYouV11ComponentFingerprint.method
-    swapIn(method, PRICE_SWAPS[1])
+    // swapIn(method, PRICE_SWAPS[1])
 }
 
 @Suppress("unused")
@@ -101,7 +101,7 @@ val showRealPriceOnListsRecommendPatch = bytecodePatch(
     compatibleWith(COMPATIBILITY_DARAZ)
 
     val method: MutableMethod = RecommendJustForYouV2ComponentFingerprint.method
-    swapIn(method, PRICE_SWAPS[2])
+    // swapIn(method, PRICE_SWAPS[2])
 }
 
 private fun swapIn(method: MutableMethod, swap: PriceSwap) {
