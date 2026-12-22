@@ -72,7 +72,11 @@ val showRealPriceOnListsPatch = bytecodePatch(
         JustForYouV11ComponentFingerprint,
         RecommendJustForYouV2ComponentFingerprint,
     )
-    fingerprints.zip(PRICE_SWAPS).forEach { (fingerprint, swap) ->
+    // A plain for loop, not forEach: the nested lambda loses the BytecodePatchContext
+    // receiver that `Fingerprint.method` needs; a loop body keeps it in scope.
+    for (i in fingerprints.indices) {
+        val fingerprint = fingerprints[i]
+        val swap = PRICE_SWAPS[i]
         val method = fingerprint.method
         val implementation = checkNotNull(method.implementation) {
             "Daraz: setItemDiscountPrice has no implementation"
