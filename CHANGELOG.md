@@ -1,3 +1,9 @@
+## [1.9.0-dev.5](https://github.com/franticg33k/morphe-patches/compare/v1.9.0-dev.4...v1.9.0-dev.5) (2026-12-22)
+
+### 🐛 Bug Fixes
+
+* **daraz:** splash guard isAd invoke register count 2->1 (VerifyError) ([914637c](https://github.com/franticg33k/morphe-patches/commit/914637cd38cc743c078605bf9b43f70f8a57d4ac))
+
 ## [1.9.0-dev.4](https://github.com/franticg33k/morphe-patches/compare/v1.9.0-dev.3...v1.9.0-dev.4) (2026-12-22)
 
 ### 🐛 Bug Fixes
