@@ -84,21 +84,21 @@ object NotificationPromptFingerprint : Fingerprint(
 object JustForYouV2ComponentFingerprint : Fingerprint(
     definingClass = "Lcom/lazada/android/component/recommendation/been/component/JustForYouV2Component;",
     name = "setItemDiscountPrice",
-    returnType = "Z",
+    returnType = "V",
     parameters = listOf("Ljava/lang/String;"),
 )
 
 object JustForYouV11ComponentFingerprint : Fingerprint(
     definingClass = "Lcom/lazada/android/component/recommendation/been/componentnew/JustForYouV11Component;",
     name = "setItemDiscountPrice",
-    returnType = "Z",
+    returnType = "V",
     parameters = listOf("Ljava/lang/String;"),
 )
 
 object RecommendJustForYouV2ComponentFingerprint : Fingerprint(
     definingClass = "Lcom/lazada/android/recommend/been/component/JustForYouV2Component;",
     name = "setItemDiscountPrice",
-    returnType = "Z",
+    returnType = "V",
     parameters = listOf("Ljava/lang/String;"),
 )
 

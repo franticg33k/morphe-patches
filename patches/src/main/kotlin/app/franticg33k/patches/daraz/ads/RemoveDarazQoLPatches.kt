@@ -33,7 +33,6 @@ val removeDarazPopupsPatch = bytecodePatch(
 
     execute {
         val method = PopLayerIsValidActivityFingerprint.method
-        val x = JustForYouV2ComponentFingerprint.method
         val implementation = checkNotNull(method.implementation) {
             "Daraz: PopLayer.isValidActivity has no implementation"
         }

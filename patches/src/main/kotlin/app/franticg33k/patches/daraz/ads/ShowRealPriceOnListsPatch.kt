@@ -68,14 +68,32 @@ val showRealPriceOnListsPatch = bytecodePatch(
 ) {
     compatibleWith(COMPATIBILITY_DARAZ)
 
-    // `.method` must be read on a direct object reference inside the execute body - the
-    // repo-wide pattern; a loop variable or nested lambda loses the context argument.
-    val v2Method = JustForYouV2ComponentFingerprint.method
-    swapIn(v2Method, PRICE_SWAPS[0])
-    // val v11Method = JustForYouV11ComponentFingerprint.method
-    // swapIn(v11Method, PRICE_SWAPS[1])
-    // val rv2Method = RecommendJustForYouV2ComponentFingerprint.method
-    // swapIn(rv2Method, PRICE_SWAPS[2])
+    val method = JustForYouV2ComponentFingerprint.method
+    swapIn(method, PRICE_SWAPS[0])
+}
+
+@Suppress("unused")
+val showRealPriceOnListsV11Patch = bytecodePatch(
+    name = "Show Real Price On Listings (V11)",
+    description = "Same real-price swap for the JustForYouV11 tile component.",
+    default = true
+) {
+    compatibleWith(COMPATIBILITY_DARAZ)
+
+    val method = JustForYouV11ComponentFingerprint.method
+    swapIn(method, PRICE_SWAPS[1])
+}
+
+@Suppress("unused")
+val showRealPriceOnListsRecommendPatch = bytecodePatch(
+    name = "Show Real Price On Listings (Recommend)",
+    description = "Same real-price swap for the recommend-package JustForYouV2 tile component.",
+    default = true
+) {
+    compatibleWith(COMPATIBILITY_DARAZ)
+
+    val method = RecommendJustForYouV2ComponentFingerprint.method
+    swapIn(method, PRICE_SWAPS[2])
 }
 
 private fun swapIn(method: MutableMethod, swap: PriceSwap) {
