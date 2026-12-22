@@ -1,0 +1,113 @@
+# Daraz 9.42.3 - fingerprint set.
+#
+# Mirrors patches/src/main/kotlin/app/franticg33k/patches/daraz/ads/Fingerprints.kt.
+#
+# Daraz carries NO third-party ad network in the dex (no AdMob/AppLovin/IronSource/Unity/MoPub/
+# InMobi/Vungle/Pangle). All visible ads are first-party Lazada/Mars code:
+#   * splash ads  -> com.lazada.splash.* / com.lazada.android.splash.*, funnelled through
+#                    SplashPresenterImpl.onCreateSplashUI (guarded by Remove Splash Ads);
+#   * order-list  -> com.lazada.android.ad.orderlist.delegate.a.a(OrderListAdModel), the
+#                    Chameleon "advertisement" tile builder (neutralised by Remove Order-List Ads).
+# Ad tracking (com.lazada.android.ad.core.*, ReportExposureRequest) only reports and renders
+# nothing, so it is intentionally not patched.
+#
+# Matcher semantics as in nepalipatro.yml: `strings` is an AND over substring containment and
+# forces a non-empty body; `name` is exact equality; omitted `parameters` is unconstrained.
+
+package: com.daraz.android
+appName: Daraz
+version: "9.42.3"
+# Package-name-only compatibility on purpose (see daraz/shared/Constants.kt, AGENTS.md rule 14).
+pinnedVersions: []
+extracted: apks/extracted/daraz
+
+fingerprints:
+  - name: SplashCreateSplashUIFingerprint
+    method: onCreateSplashUI
+    returnType: V
+    parameters:
+      - Z
+      - Landroid/app/Activity;
+      - Lcom/lazada/android/splash/db/MaterialVO;
+      - "Lcom/lazada/android/splash/ui/ISplashPresenter$OnSplashListener;"
+    strings:
+      - "onCreateSplashUI.isColdBoot: "
+    note: >-
+      Single funnel for every splash format: both the isAd branch and the brand branch of
+      com.lazada.splash.i.l end here. The const-string is the method's own log line, so it both
+      identifies the method and forces a concrete implementation.
+
+  - name: OrderListAdDelegateFingerprint
+    returnType: V
+    parameters: [Lcom/lazada/android/ad/orderlist/model/OrderListAdModel;]
+    strings:
+      - advertisement
+      - AdSDK_OrderListTileCreateError
+    note: >-
+      Obfuscated method name (a), so anchored on its two stable const-strings instead of the
+      name: the Chameleon business name and its own error tag.
+
+  - name: PopLayerIsValidActivityFingerprint
+    definingClass: Lcom/lazada/android/poplayer/LazPopLayer;
+    method: isValidActivity
+    returnType: Z
+    parameters: [Landroid/app/Activity;]
+    note: >-
+      Gate every PopLayer campaign popup consults. The base PopLayer.isValidActivity is also
+      (Activity)Z, so the stable non-obfuscated definingClass pins the effective override.
+
+  - name: NotificationPromptFingerprint
+    returnType: V
+    parameters: [Landroidx/appcompat/app/AppCompatActivity;]
+    strings:
+      - sys_dialog_pop_source
+    note: >-
+      PostNotificationPermission.c, the single static entry raising the POST_NOTIFICATIONS
+      dialog; anchored on its own literal, obfuscated name not pinned.
+
+  - name: JustForYouV2ComponentFingerprint
+    definingClass: Lcom/lazada/android/component/recommendation/been/component/JustForYouV2Component;
+    method: setItemDiscountPrice
+    returnType: V
+    parameters: [Ljava/lang/String;]
+  - name: JustForYouV11ComponentFingerprint
+    definingClass: Lcom/lazada/android/component/recommendation/been/componentnew/JustForYouV11Component;
+    method: setItemDiscountPrice
+    returnType: V
+    parameters: [Ljava/lang/String;]
+  - name: RecommendJustForYouV2ComponentFingerprint
+    definingClass: Lcom/lazada/android/recommend/been/component/JustForYouV2Component;
+    method: setItemDiscountPrice
+    returnType: V
+    parameters: [Ljava/lang/String;]
+  - name: SearchPriceParserFingerprint
+    strings:
+      - priceShow
+      - discountPrice
+    note: >-
+      The SRP DX parser method; "priceShow" is unique to it in the search stack, so the pair of
+      literals pins it without an obfuscated name.
+
+  - name: PdpPriceMaskGetPriceTextFingerprint
+    definingClass: Lcom/lazada/android/pdp/sections/pricemaskv1/PriceMaskV1SectionModel;
+    method: getPriceText
+    returnType: Ljava/lang/String;
+    note: >-
+      PDP pricemask lazy price getter; stable name+class. pricev3/v4 bind PriceModel.priceText
+      (fastjson, no writer) and are not covered.
+    note: >-
+      The three listing-tile components sharing the setItemDiscountPrice setter name; each
+      pinned to its own non-obfuscated definingClass so the swap hits every tile family.
+
+compiledLiterals:
+  - fingerprint: SplashCreateSplashUIFingerprint
+    literals:
+      - "Lcom/lazada/android/splash/ui/ISplashPresenter$OnSplashListener;"
+      - "onCreateSplashUI.isColdBoot: "
+  - fingerprint: OrderListAdDelegateFingerprint
+    literals:
+      - advertisement
+      - AdSDK_OrderListTileCreateError
+  - fingerprint: NotificationPromptFingerprint
+    literals:
+      - sys_dialog_pop_source
