@@ -113,16 +113,3 @@ private fun fieldRef(defining: String, descriptor: String): ImmutableFieldRefere
     return ImmutableFieldReference(defining, descriptor.substring(0, colon), descriptor.substring(colon + 1))
 }
 
-@Suppress("unused")
-val priceSwapTileAPatch = bytecodePatch(
-    name = "Show Real Price On Listings (A)",
-    description = "Real-price swap for tile A.",
-    default = true
-) {
-    compatibleWith(COMPATIBILITY_DARAZ)
-
-    val fp: app.morphe.patcher.patch.Fingerprint = PriceSwapTileA
-    val method = fp.method
-    checkNotNull(method.implementation) { "no impl" }
-    method.implementation!!.addInstruction(0, BuilderInstruction10x(Opcode.RETURN_VOID))
-}

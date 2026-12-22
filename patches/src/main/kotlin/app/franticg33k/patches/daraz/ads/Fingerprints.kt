@@ -81,26 +81,8 @@ object NotificationPromptFingerprint : Fingerprint(
  * The three listing-tile components that carry `setItemDiscountPrice`. Same stable setter name,
  * so each is pinned to its own non-obfuscated definingClass.
  */
-object PriceSwapTileA : Fingerprint(
-    definingClass = "Lcom/lazada/android/component/recommendation/been/component/JustForYouV2Component;",
-    name = "setItemDiscountPrice",
-    returnType = "Z",
-    parameters = listOf("Ljava/lang/String;"),
-)
 
-object PriceSwapTileB : Fingerprint(
-    definingClass = "Lcom/lazada/android/component/recommendation/been/componentnew/JustForYouV11Component;",
-    name = "setItemDiscountPrice",
-    returnType = "Z",
-    parameters = listOf("Ljava/lang/String;"),
-)
 
-object PriceSwapTileC : Fingerprint(
-    definingClass = "Lcom/lazada/android/recommend/been/component/JustForYouV2Component;",
-    name = "setItemDiscountPrice",
-    returnType = "Z",
-    parameters = listOf("Ljava/lang/String;"),
-)
 
 /**
  * The SRP DX parser method that maps server JSON into the cell data map. It is the only place in
@@ -124,9 +106,3 @@ object PdpPriceMaskGetPriceTextFingerprint : Fingerprint(
     returnType = "Ljava/lang/String;",
 )
 
-object PriceSwapTileProbe : Fingerprint(
-    definingClass = "Lcom/lazada/android/component/recommendation/been/component/JustForYouV2Component;",
-    name = "setItemDiscountPrice",
-    returnType = "Z",
-    parameters = listOf("Ljava/lang/String;"),
-)
