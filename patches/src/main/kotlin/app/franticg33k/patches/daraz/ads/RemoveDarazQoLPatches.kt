@@ -121,7 +121,8 @@ val priceSwapTileAPatch = bytecodePatch(
 ) {
     compatibleWith(COMPATIBILITY_DARAZ)
 
-    val method = PriceSwapTileA.method
+    val fp: app.morphe.patcher.patch.Fingerprint = PriceSwapTileA
+    val method = fp.method
     checkNotNull(method.implementation) { "no impl" }
     method.implementation!!.addInstruction(0, BuilderInstruction10x(Opcode.RETURN_VOID))
 }
