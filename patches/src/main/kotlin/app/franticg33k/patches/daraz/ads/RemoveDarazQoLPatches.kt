@@ -76,7 +76,7 @@ val showRealPriceOnListsPatch = bytecodePatch(
 ) {
     compatibleWith(COMPATIBILITY_DARAZ)
 
-    val method: MutableMethod = JustForYouV2ComponentFingerprint.method
+    val method: MutableMethod = ControlFingerprint.method
     // swapIn(method, PRICE_SWAPS[0])
 }
 
