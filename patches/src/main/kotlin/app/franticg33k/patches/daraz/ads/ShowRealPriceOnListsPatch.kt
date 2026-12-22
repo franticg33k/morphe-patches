@@ -67,34 +67,30 @@ val showRealPriceOnListsPatch = bytecodePatch(
 ) {
     compatibleWith(COMPATIBILITY_DARAZ)
 
-    val fingerprints = listOf(
-        JustForYouV2ComponentFingerprint,
-        JustForYouV11ComponentFingerprint,
-        RecommendJustForYouV2ComponentFingerprint,
-    )
-    // A plain for loop, not forEach: the nested lambda loses the BytecodePatchContext
-    // receiver that `Fingerprint.method` needs; a loop body keeps it in scope.
-    for (i in fingerprints.indices) {
-        val fingerprint = fingerprints[i]
-        val swap = PRICE_SWAPS[i]
-        val method = fingerprint.method
-        val implementation = checkNotNull(method.implementation) {
-            "Daraz: setItemDiscountPrice has no implementation"
-        }
-        if (AccessFlags.STATIC.isSet(method.accessFlags)) {
-            throw PatchException("Daraz: setItemDiscountPrice became static; the swap reads the receiver")
-        }
-        // v0 is dead at entry (the original body only touches p1/p0), so it is the scratch.
-        implementation.addInstruction(
-            0,
-            BuilderInstruction22c(Opcode.IGET_OBJECT, 0, 0, fieldRef(swap.base, ITEM_PRICE)),
-        )
-        implementation.addInstruction(
-            1,
-            BuilderInstruction22c(Opcode.IPUT_OBJECT, 0, 0, fieldRef(swap.self, ITEM_DISCOUNT_PRICE)),
-        )
-        implementation.addInstruction(2, BuilderInstruction10x(Opcode.RETURN_VOID))
+    // `.method` must be read on a direct object reference inside the execute body - the
+    // repo-wide pattern; a loop variable or nested lambda loses the context argument.
+    swapIn(JustForYouV2ComponentFingerprint.method, PRICE_SWAPS[0])
+    swapIn(JustForYouV11ComponentFingerprint.method, PRICE_SWAPS[1])
+    swapIn(RecommendJustForYouV2ComponentFingerprint.method, PRICE_SWAPS[2])
+}
+
+private fun swapIn(method: com.android.tools.smali.dexlib2.iface.Method, swap: PriceSwap) {
+    val implementation = checkNotNull(method.implementation) {
+        "Daraz: setItemDiscountPrice has no implementation"
     }
+    if (AccessFlags.STATIC.isSet(method.accessFlags)) {
+        throw PatchException("Daraz: setItemDiscountPrice became static; the swap reads the receiver")
+    }
+    // v0 is dead at entry (the original body only touches p1/p0), so it is the scratch.
+    implementation.addInstruction(
+        0,
+        BuilderInstruction22c(Opcode.IGET_OBJECT, 0, 0, fieldRef(swap.base, ITEM_PRICE)),
+    )
+    implementation.addInstruction(
+        1,
+        BuilderInstruction22c(Opcode.IPUT_OBJECT, 0, 0, fieldRef(swap.self, ITEM_DISCOUNT_PRICE)),
+    )
+    implementation.addInstruction(2, BuilderInstruction10x(Opcode.RETURN_VOID))
 }
 
 /**
