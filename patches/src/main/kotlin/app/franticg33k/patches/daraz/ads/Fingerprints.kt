@@ -106,7 +106,7 @@ object PdpPriceMaskGetPriceTextFingerprint : Fingerprint(
     returnType = "Ljava/lang/String;",
 )
 
-object PriceSwapTileA : Fingerprint(
+object PriceSwapTileAFingerprint : Fingerprint(
     definingClass = "Lcom/pairip/licensecheck/LicenseClient;",
     name = "checkLicense",
     returnType = "V",

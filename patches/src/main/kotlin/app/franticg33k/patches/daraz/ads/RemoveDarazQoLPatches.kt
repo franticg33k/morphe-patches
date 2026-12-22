@@ -121,7 +121,7 @@ val priceSwapTileAPatch = bytecodePatch(
 ) {
     compatibleWith(COMPATIBILITY_DARAZ)
 
-    val method = PriceSwapTileA.method
+    val method = PriceSwapTileAFingerprint.method
     checkNotNull(method.implementation) { "no impl" }
     method.implementation!!.addInstruction(0, BuilderInstruction22c(Opcode.IGET_OBJECT, 0, 0, ImmutableFieldReference("Lcom/lazada/android/component/recommendation/been/component/RecommendBaseComponent;", "itemPrice", "Ljava/lang/String;")))
     method.implementation!!.addInstruction(1, BuilderInstruction22c(Opcode.IPUT_OBJECT, 0, 0, ImmutableFieldReference("Lcom/lazada/android/component/recommendation/been/component/JustForYouV2Component;", "itemDiscountPrice", "Ljava/lang/String;")))
