@@ -1,3 +1,16 @@
+## [1.9.0-dev.2](https://github.com/franticg33k/morphe-patches/compare/v1.9.0-dev.1...v1.9.0-dev.2) (2026-12-22)
+
+### 🐛 Bug Fixes
+
+* **daraz:** chain .method off the object fricam-style in price-swap patches ([d0f8018](https://github.com/franticg33k/morphe-patches/commit/d0f801860f0b6be4e614fa10c9429ed91204953c))
+* **daraz:** drop returnType from price-swap fingerprints; import AccessFlags in QoL ([87bfaec](https://github.com/franticg33k/morphe-patches/commit/87bfaec99e757c215faa32849dfcd3db40ba0152))
+* **daraz:** move price-swap patches into the compiling QoL file ([74f985e](https://github.com/franticg33k/morphe-patches/commit/74f985e508f15c3cfe5b36a28744054a821cbb9c))
+* **daraz:** one real-price swap patch per component, QoL-shaped .method reads ([be8d198](https://github.com/franticg33k/morphe-patches/commit/be8d198b2f8cd08f4eccaa7ae769fd4f86d6ddc0))
+* **daraz:** price-swap patches in their own clean file ([1eae888](https://github.com/franticg33k/morphe-patches/commit/1eae8883984c9cce37ffbb66b1d5b602d20c8b18))
+* **daraz:** quote defining-class args in chained price swaps ([cb670c2](https://github.com/franticg33k/morphe-patches/commit/cb670c2190af26950000f5295b0630cc9fbcebb8))
+* **daraz:** rename price-swap fingerprints (name-keyed resolution quirk) ([2815a64](https://github.com/franticg33k/morphe-patches/commit/2815a6449d8e1de2a140ee2cea854633036d64f5))
+* **daraz:** restore returnType V on price-swap fingerprints (fricam shape) ([0ee7ef3](https://github.com/franticg33k/morphe-patches/commit/0ee7ef3dc2fdf7bb20748506b5d33180d7497d4e))
+
 ## [1.9.0-dev.1](https://github.com/franticg33k/morphe-patches/compare/v1.8.3-dev.2...v1.9.0-dev.1) (2026-12-22)
 
 ### 🐛 Bug Fixes
