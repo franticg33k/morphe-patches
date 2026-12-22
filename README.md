@@ -5,7 +5,7 @@ A collection of [Morphe](https://morphe.software) patches for apps I use.
 ## Patches
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.8.3-dev.2](https://github.com/franticg33k/morphe-patches/releases/tag/v1.8.3-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;39 patches total
+> **[v1.9.0-dev.1](https://github.com/franticg33k/morphe-patches/releases/tag/v1.9.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;46 patches total
 <details open>
 <summary>📦 Nepalipatro&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -139,6 +139,22 @@ A collection of [Morphe](https://morphe.software) patches for apps I use.
 | [Remove License Check](#remove-license-check) | Bypasses the PairIP Google Play Licensing check so the app runs without a valid Play Store license. |  |
 | [Remove Watermark](#remove-watermark) | Removes the "PRISMATICA" watermark from the live preview and GPU exports by retargeting the free-tier gate of the procedural GLSL fragment shader embedded in libharwin_native.so: `if (uIsPro == 0)` becomes `if (uIsPro == 2)`, a value the renderer can never pass because the uniform is filled from one native field that only holds 0 or 1. Builds that already gate on `uIsPro == 2` (1.5.8 and later) have the branch unreachable and are reported as already watermark-free instead of failing. |  |
 | [Unlock Pro](#unlock-pro) | Unlocks Prismatica Pro by pinning PurchaseService._pro at its single startup writer in the Dart AOT snapshot (libapp.so). The pro flag is a plain bool with no receipt or signature check; `initialize` restores it from one SharedPreferences bool and every paywall reads one bit of it. The patch retargets the null-coalesce branch and rewrites the false literal to the exact value a real purchase writes (NULL+0x20), and does the same in the async catch handler, so no Pro feature can fall back to the paywall. Covered: Batch Export, cross-project grade copy/paste. Grading tools are free and unchanged. Statically and packaging verified on 1.5.8; not yet exercised on a device. |  |
+
+</details>
+
+<details open>
+<summary>📦 Daraz&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
+<br>
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Remove Notification Prompt](#remove-notification-prompt) | Removes the POST_NOTIFICATIONS permission dialog by neutralising PostNotificationPermission.c, the single static entry that raises it. |  |
+| [Remove Order-List Ads](#remove-order-list-ads) | Removes the Chameleon 'advertisement' tile from the Daraz orders tab by neutralising the delegate that builds it, so the ad view is never created. |  |
+| [Remove PopLayer Popups](#remove-poplayer-popups) | Disables every Alibaba PopLayer campaign popup (launch, PDP, maintab) by flipping PopLayer.isValidActivity to return false, the gate every pop consults. |  |
+| [Remove Splash Ads](#remove-splash-ads) | Removes the first-party Mars splash ads from Daraz. Every splash funnel ends in SplashPresenterImpl.onCreateSplashUI; a guard there checks MaterialVO.isAd() and, for ads, takes the app's own onSplashStop early return so no ad UI is ever created. Brand (non-ad) splashes are left intact. |  |
+| [Show Real Price On Listings](#show-real-price-on-listings) | Listing tiles render itemDiscountPrice (the promo price) as the main price. Each tile component's setItemDiscountPrice is rewritten to copy itemPrice (the real price) into it instead, so every listing tile shows the real price. |  |
+| [Show Real Price On PDP](#show-real-price-on-pdp) | The PDP pricemask price getter reads the promo price; its "priceText" source literal is swapped to "originalPriceText" so the visible price is the real one. |  |
+| [Show Real Price On Search](#show-real-price-on-search) | SRP cells render the promo price as the main price; the DX parser's "priceShow" source literal is swapped to "originalPriceShow" so the main price is the real one. |  |
 
 </details>
 

@@ -1,3 +1,16 @@
+## [1.9.0-dev.1](https://github.com/franticg33k/morphe-patches/compare/v1.8.3-dev.2...v1.9.0-dev.1) (2026-12-22)
+
+### 🐛 Bug Fixes
+
+* **daraz:** keep patch context in scope for .method in price-swap loop ([b2b9d65](https://github.com/franticg33k/morphe-patches/commit/b2b9d65e8365148f999e9926809ec95c642af58c))
+* **daraz:** read .method on direct object refs in price-swap patch ([bcd3177](https://github.com/franticg33k/morphe-patches/commit/bcd3177d1b9d239da9cd95c77a22a538cf9e9a29))
+* **daraz:** read .method via val assignments in price-swap patch ([253f8af](https://github.com/franticg33k/morphe-patches/commit/253f8afe641418a97b7f5a7709b5513da890b858))
+* **daraz:** type price-swap helper as MutableMethod for the real patcher API ([378261f](https://github.com/franticg33k/morphe-patches/commit/378261f17be2172d8c8d009a948ad33fd7088149))
+
+### ✨ New Features
+
+* **daraz:** add ad-removal, QoL and real-price patches ([bc541b8](https://github.com/franticg33k/morphe-patches/commit/bc541b8305c16d1b1a4d40b84c2c1131a0e34500))
+
 ## [1.8.3-dev.2](https://github.com/franticg33k/morphe-patches/compare/v1.8.3-dev.1...v1.8.3-dev.2) (2026-12-20)
 
 ### 🚀 Updated App Support

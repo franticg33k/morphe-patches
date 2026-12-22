@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.8.3-dev.2",
+  "version": "1.9.0-dev.1",
   "patches": [
     {
       "name": "Block Ad Server",
@@ -451,6 +451,110 @@
       "options": []
     },
     {
+      "name": "Remove Notification Prompt",
+      "description": "Removes the POST_NOTIFICATIONS permission dialog by neutralising PostNotificationPermission.c, the single static entry that raises it.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.daraz.android",
+          "name": "Daraz",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#F57224",
+          "signatures": null,
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove Order-List Ads",
+      "description": "Removes the Chameleon 'advertisement' tile from the Daraz orders tab by neutralising the delegate that builds it, so the ad view is never created.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.daraz.android",
+          "name": "Daraz",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#F57224",
+          "signatures": null,
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove PopLayer Popups",
+      "description": "Disables every Alibaba PopLayer campaign popup (launch, PDP, maintab) by flipping PopLayer.isValidActivity to return false, the gate every pop consults.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.daraz.android",
+          "name": "Daraz",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#F57224",
+          "signatures": null,
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove Splash Ads",
+      "description": "Removes the first-party Mars splash ads from Daraz. Every splash funnel ends in SplashPresenterImpl.onCreateSplashUI; a guard there checks MaterialVO.isAd() and, for ads, takes the app's own onSplashStop early return so no ad UI is ever created. Brand (non-ad) splashes are left intact.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.daraz.android",
+          "name": "Daraz",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#F57224",
+          "signatures": null,
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Remove Update Prompt",
       "description": "Removes byAir's forced-update screen (\"Pack up for Update! 🚀\" / \"Update Now\") by pinning its version gate to \"no update required\". byAir fetches a server-side minimum version code on launch and, if your build is older, blocks the whole app behind a non-dismissible screen whose only action opens Google Play. With the gate closed a patched older build keeps running and never calls the min-version endpoint, so you no longer have to re-patch every time byAir ships a release.",
       "default": true,
@@ -567,6 +671,84 @@
             },
             {
               "version": "3.6.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Show Real Price On Listings",
+      "description": "Listing tiles render itemDiscountPrice (the promo price) as the main price. Each tile component's setItemDiscountPrice is rewritten to copy itemPrice (the real price) into it instead, so every listing tile shows the real price.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.daraz.android",
+          "name": "Daraz",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#F57224",
+          "signatures": null,
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Show Real Price On PDP",
+      "description": "The PDP pricemask price getter reads the promo price; its \"priceText\" source literal is swapped to \"originalPriceText\" so the visible price is the real one.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.daraz.android",
+          "name": "Daraz",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#F57224",
+          "signatures": null,
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Show Real Price On Search",
+      "description": "SRP cells render the promo price as the main price; the DX parser's \"priceShow\" source literal is swapped to \"originalPriceShow\" so the main price is the real one.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.daraz.android",
+          "name": "Daraz",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#F57224",
+          "signatures": null,
+          "targets": [
+            {
+              "version": null,
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
