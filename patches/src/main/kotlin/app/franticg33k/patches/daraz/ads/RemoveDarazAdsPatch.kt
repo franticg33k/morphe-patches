@@ -110,7 +110,7 @@ private const val STOP = "morphe_stop"
  */
 private fun splashAdGuard(material: Int, listener: Int, scratch: Int) = listOf(
     Branch(Opcode.IF_EQZ, material, RUN),
-    BuilderInstruction35c(Opcode.INVOKE_VIRTUAL, 2, material, scratch, 0, 0, 0, methodReference(MATERIAL_VO_IS_AD)),
+    BuilderInstruction35c(Opcode.INVOKE_VIRTUAL, 1, material, scratch, 0, 0, 0, methodReference(MATERIAL_VO_IS_AD)),
     BuilderInstruction11x(Opcode.MOVE_RESULT, scratch),
     Branch(Opcode.IF_EQZ, scratch, RUN),
     Branch(Opcode.IF_EQZ, listener, STOP),
