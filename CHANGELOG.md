@@ -1,3 +1,62 @@
+## [1.9.0-dev.5](https://github.com/franticg33k/morphe-patches/compare/v1.9.0-dev.4...v1.9.0-dev.5) (2026-12-22)
+
+### 🐛 Bug Fixes
+
+* **daraz:** splash guard isAd invoke register count 2->1 (VerifyError) ([914637c](https://github.com/franticg33k/morphe-patches/commit/914637cd38cc743c078605bf9b43f70f8a57d4ac))
+
+## [1.9.0-dev.4](https://github.com/franticg33k/morphe-patches/compare/v1.9.0-dev.3...v1.9.0-dev.4) (2026-12-22)
+
+### 🐛 Bug Fixes
+
+* **daraz:** remove tile-A experiment; listings price-swap deferred ([e7dfbec](https://github.com/franticg33k/morphe-patches/commit/e7dfbecb9b2f5ace274c9cd10e860ef292952cb8))
+
+## [1.9.0-dev.3](https://github.com/franticg33k/morphe-patches/compare/v1.9.0-dev.2...v1.9.0-dev.3) (2026-12-22)
+
+### 🐛 Bug Fixes
+
+* **daraz:** drop listings tile price-swap (compiler quirk); ship ads+QoL+SRP+PDP ([1f0701f](https://github.com/franticg33k/morphe-patches/commit/1f0701f43c0a812bb18bb1374f65b7880262cd6e))
+
+## [1.9.0-dev.2](https://github.com/franticg33k/morphe-patches/compare/v1.9.0-dev.1...v1.9.0-dev.2) (2026-12-22)
+
+### 🐛 Bug Fixes
+
+* **daraz:** chain .method off the object fricam-style in price-swap patches ([d0f8018](https://github.com/franticg33k/morphe-patches/commit/d0f801860f0b6be4e614fa10c9429ed91204953c))
+* **daraz:** drop returnType from price-swap fingerprints; import AccessFlags in QoL ([87bfaec](https://github.com/franticg33k/morphe-patches/commit/87bfaec99e757c215faa32849dfcd3db40ba0152))
+* **daraz:** move price-swap patches into the compiling QoL file ([74f985e](https://github.com/franticg33k/morphe-patches/commit/74f985e508f15c3cfe5b36a28744054a821cbb9c))
+* **daraz:** one real-price swap patch per component, QoL-shaped .method reads ([be8d198](https://github.com/franticg33k/morphe-patches/commit/be8d198b2f8cd08f4eccaa7ae769fd4f86d6ddc0))
+* **daraz:** price-swap patches in their own clean file ([1eae888](https://github.com/franticg33k/morphe-patches/commit/1eae8883984c9cce37ffbb66b1d5b602d20c8b18))
+* **daraz:** quote defining-class args in chained price swaps ([cb670c2](https://github.com/franticg33k/morphe-patches/commit/cb670c2190af26950000f5295b0630cc9fbcebb8))
+* **daraz:** rename price-swap fingerprints (name-keyed resolution quirk) ([2815a64](https://github.com/franticg33k/morphe-patches/commit/2815a6449d8e1de2a140ee2cea854633036d64f5))
+* **daraz:** restore returnType V on price-swap fingerprints (fricam shape) ([0ee7ef3](https://github.com/franticg33k/morphe-patches/commit/0ee7ef3dc2fdf7bb20748506b5d33180d7497d4e))
+
+## [1.9.0-dev.1](https://github.com/franticg33k/morphe-patches/compare/v1.8.3-dev.2...v1.9.0-dev.1) (2026-12-22)
+
+### 🐛 Bug Fixes
+
+* **daraz:** keep patch context in scope for .method in price-swap loop ([b2b9d65](https://github.com/franticg33k/morphe-patches/commit/b2b9d65e8365148f999e9926809ec95c642af58c))
+* **daraz:** read .method on direct object refs in price-swap patch ([bcd3177](https://github.com/franticg33k/morphe-patches/commit/bcd3177d1b9d239da9cd95c77a22a538cf9e9a29))
+* **daraz:** read .method via val assignments in price-swap patch ([253f8af](https://github.com/franticg33k/morphe-patches/commit/253f8afe641418a97b7f5a7709b5513da890b858))
+* **daraz:** type price-swap helper as MutableMethod for the real patcher API ([378261f](https://github.com/franticg33k/morphe-patches/commit/378261f17be2172d8c8d009a948ad33fd7088149))
+
+### ✨ New Features
+
+* **daraz:** add ad-removal, QoL and real-price patches ([bc541b8](https://github.com/franticg33k/morphe-patches/commit/bc541b8305c16d1b1a4d40b84c2c1131a0e34500))
+
+## [1.8.3-dev.2](https://github.com/franticg33k/morphe-patches/compare/v1.8.3-dev.1...v1.8.3-dev.2) (2026-12-20)
+
+### 🚀 Updated App Support
+
+* **atlasphoto:** support Atlas Photo 2.9.5 ([d46d975](https://github.com/franticg33k/morphe-patches/commit/d46d9759e9d5478ab3149027ffb330bb11834f63))
+* **byair:** support byAir 2.45.0 ([5ef1fd3](https://github.com/franticg33k/morphe-patches/commit/5ef1fd366784a73f5d2f927141da54a20b6aa9ea))
+* **jellywatch:** support JellyWatch Admin 2.0.REV-1774 ([d317028](https://github.com/franticg33k/morphe-patches/commit/d31702858cbb3d1ae04f4099c7ea6d5d26b86dba))
+* **monitorcontrol:** support Monitor & Control 3.1.1 ([5f0fa04](https://github.com/franticg33k/morphe-patches/commit/5f0fa0475e1de836e4e1da7daa5733acb430056a))
+
+## [1.8.3-dev.1](https://github.com/franticg33k/morphe-patches/compare/v1.8.2...v1.8.3-dev.1) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* **tools:** select the matching bundle when generating patches-list ([54f7e13](https://github.com/franticg33k/morphe-patches/commit/54f7e13a65802d4aff4ce45361c6561d46a3a030))
+
 ## [1.8.2](https://github.com/franticg33k/morphe-patches/compare/v1.8.1...v1.8.2) (2026-12-18)
 
 ### 🐛 Bug Fixes

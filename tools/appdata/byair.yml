@@ -22,11 +22,11 @@
 
 package: com.byairapp.android
 appName: byAir
-version: "2.42.0"
+version: "2.45.0"
 # 2.42.0 is pinned in COMPATIBILITY_BYAIR (premium: 2.41.0 + 2.42.0), so the harness
 # cross-checks that the version verified here is one the patch actually offers. Adding a new
 # byAir release means adding its AppTarget there *and* listing it here.
-pinnedVersions: ["2.42.0"]
+pinnedVersions: ["2.42.0", "2.45.0"]
 extracted: apks/extracted/byair
 
 fingerprints:

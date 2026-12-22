@@ -13,15 +13,33 @@ import java.io.File
 import java.net.URLClassLoader
 import java.util.jar.Manifest
 
+fun configuredVersion(): String? {
+    val properties = File("../gradle.properties")
+    if (!properties.isFile) return null
+    val line = properties.readLines().firstOrNull {
+        Regex("^\\s*version\\s*=").containsMatchIn(it)
+    } ?: return null
+    return line.substringAfter("=").trim().takeIf { it.isNotEmpty() }
+}
+
 fun main() {
-    val patchFiles = setOf(
-        File("build/libs/").listFiles { file ->
-            val fileName = file.name
+    val libs = File("build/libs")
+    // Prefer the bundle for the version in gradle.properties, then fall back to
+    // the newest real bundle (matching tools/common.py). An arbitrary directory
+    // listing can hand an older build (or a sources/javadoc artefact) to the
+    // loader, which writes that artefact's version into patches-list.json.
+    val candidates = libs.listFiles { file ->
+        val fileName = file.name
+        file.isFile &&
+            fileName.endsWith(".mpp") &&
             !fileName.contains("javadoc") &&
-                    !fileName.contains("sources") &&
-                    fileName.endsWith(".mpp")
-        }!!.first()
-    )
+            !fileName.contains("sources")
+    }?.toList().orEmpty()
+    val expectedName = configuredVersion()?.let { "patches-$it.mpp" }
+    val bundle = candidates.firstOrNull { it.name == expectedName }
+        ?: candidates.maxWithOrNull(compareBy<File> { it.lastModified() }.thenBy { it.name })
+        ?: error("no real .mpp bundle in ${libs.absolutePath}; run :patches:build first")
+    val patchFiles = setOf(bundle)
     val loadedPatches = loadPatchesFromJar(patchFiles)
     val patchClassLoader = URLClassLoader(patchFiles.map { it.toURI().toURL() }.toTypedArray())
     val manifest = patchClassLoader.getResources("META-INF/MANIFEST.MF")
@@ -98,7 +116,7 @@ private fun generatePatchList(version: String, patches: Set<Patch<*>>) {
     jsonObject.addProperty("version", version)
     jsonObject.add("patches", gson.toJsonTree(patchesMap))
 
-    listJson.writeText(gson.toJson(jsonObject))
+    listJson.writeText(gson.toJson(jsonObject) + "\n")
 }
 
 /** JSON representation of a patch entry in patches-list.json. */

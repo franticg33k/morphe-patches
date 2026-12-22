@@ -1,0 +1,78 @@
+# NostalgiaTV (com.nostalgiatv) - fingerprint set.
+#
+# Mirrors patches/src/main/kotlin/app/franticg33k/patches/nostalgiatv/premium/Fingerprints.kt
+# Verified against 0.11.6 (versionCode 519).
+#
+# The pro-state writer is a name-free Kotlin custom fingerprint: it requires a
+# public static (Z)V method whose body calls Boolean.valueOf(Z) and touches
+# StateFlowImpl. The dex harness cannot evaluate that predicate, so the entry below records
+# where it resolves on 0.11.6 ONLY (Lcom/nostalgiatv/data/repository/i6;->a(Z)V,
+# .source "ProStatusRepository.kt"). If a future release renames it, re-pin that entry -
+# the Kotlin fingerprint still finds the method by shape.
+#
+# PairIP ships unobfuscated, so class + method + signature are stable anchors there. 0.11.6
+# moved the inline `paywallintent` literal out of startPaywallActivity into its synthetic
+# lambda; startPaywallActivity therefore relies on its unique name + signature, and the
+# other PairIP fingerprints keep their string anchors where those strings remain in-method.
+
+package: com.nostalgiatv
+appName: NostalgiaTV
+version: "0.11.6"
+pinnedVersions: ["0.10.2", "0.11.6"]
+extracted: apks/extracted/nostalgiatv
+
+fingerprints:
+  # Resolved shape on 0.11.6: static setter fed by a StateFlowImpl updateState.
+  - name: ProStateWriterFingerprint
+    definingClass: "Lcom/nostalgiatv/data/repository/i6;"
+    method: "a"
+    returnType: V
+    parameters: [Z]
+    note: >-
+      Kotlin fingerprint is a custom predicate over a public static (Z)V method calling
+      Boolean.valueOf and touching StateFlowImpl; this entry is the 0.11.6 resolution.
+
+  # PairIP Play Store licensing wrappers. The patch stubs each callee with return-void.
+  - name: PairipCheckLicenseFingerprint
+    definingClass: "Lcom/pairip/licensecheck/LicenseClient;"
+    method: checkLicense
+    returnType: V
+    parameters: [Landroid/content/Context;]
+    strings: ["Cannot check license with null context."]
+
+  - name: PairipProcessResponseFingerprint
+    definingClass: "Lcom/pairip/licensecheck/LicenseClient;"
+    method: processResponse
+    returnType: V
+    parameters: [I, Landroid/os/Bundle;]
+    strings: [PAYWALL_INTENT]
+
+  - name: PairipStartPaywallActivityFingerprint
+    definingClass: "Lcom/pairip/licensecheck/LicenseClient;"
+    method: startPaywallActivity
+    returnType: V
+    parameters: [Landroid/app/PendingIntent;]
+    note: >-
+      No inline string anchor: 0.11.6's R8 moved `paywallintent` into the synthetic
+      lambda$startPaywallActivity$0. The method name + signature is unique in the dex set.
+
+  - name: PairipStartErrorDialogActivityFingerprint
+    definingClass: "Lcom/pairip/licensecheck/LicenseClient;"
+    method: startErrorDialogActivity
+    returnType: V
+    parameters: []
+
+  - name: PairipValidateResponseFingerprint
+    definingClass: "Lcom/pairip/licensecheck/LicenseResponseHelper;"
+    method: validateResponse
+    returnType: V
+    parameters: [Landroid/os/Bundle;, Ljava/lang/String;]
+    strings: [RS256]
+
+compiledLiterals:
+  - fingerprint: PairipCheckLicenseFingerprint
+    literals: ["Cannot check license with null context."]
+  - fingerprint: PairipProcessResponseFingerprint
+    literals: [PAYWALL_INTENT]
+  - fingerprint: PairipValidateResponseFingerprint
+    literals: [RS256]

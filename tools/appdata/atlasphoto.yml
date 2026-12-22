@@ -31,11 +31,11 @@
 
 package: com.ensembleai.scoutai
 appName: Atlas Photo
-version: "2.8.2"
+version: "2.9.5"
 # 2.8.2 is what the Pro patch was re-aimed and packaged against. Constants.kt deliberately
 # carries no AppTarget list (package-name-only compatibility, per AGENTS.md rule 14), so
 # this list documents the verified build; it is not a compatibility gate.
-pinnedVersions: ["2.8.2"]
+pinnedVersions: ["2.8.2", "2.9.5"]
 extracted: apks/extracted/atlas
 
 fingerprints:
