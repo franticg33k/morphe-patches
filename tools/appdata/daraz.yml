@@ -68,14 +68,17 @@ fingerprints:
   - name: PriceSwapTileA
     definingClass: Lcom/lazada/android/component/recommendation/been/component/JustForYouV2Component;
     method: setItemDiscountPrice
+    returnType: V
     parameters: [Ljava/lang/String;]
   - name: PriceSwapTileB
     definingClass: Lcom/lazada/android/component/recommendation/been/componentnew/JustForYouV11Component;
     method: setItemDiscountPrice
+    returnType: V
     parameters: [Ljava/lang/String;]
   - name: RecommendPriceSwapTileA
     definingClass: Lcom/lazada/android/recommend/been/component/JustForYouV2Component;
     method: setItemDiscountPrice
+    returnType: V
     parameters: [Ljava/lang/String;]
   - name: SearchPriceParserFingerprint
     strings:
