@@ -84,21 +84,21 @@ object NotificationPromptFingerprint : Fingerprint(
 object PriceSwapTileA : Fingerprint(
     definingClass = "Lcom/lazada/android/component/recommendation/been/component/JustForYouV2Component;",
     name = "setItemDiscountPrice",
-    returnType = "V",
+    returnType = "Z",
     parameters = listOf("Ljava/lang/String;"),
 )
 
 object PriceSwapTileB : Fingerprint(
     definingClass = "Lcom/lazada/android/component/recommendation/been/componentnew/JustForYouV11Component;",
     name = "setItemDiscountPrice",
-    returnType = "V",
+    returnType = "Z",
     parameters = listOf("Ljava/lang/String;"),
 )
 
 object PriceSwapTileC : Fingerprint(
     definingClass = "Lcom/lazada/android/recommend/been/component/JustForYouV2Component;",
     name = "setItemDiscountPrice",
-    returnType = "V",
+    returnType = "Z",
     parameters = listOf("Ljava/lang/String;"),
 )
 
@@ -127,6 +127,6 @@ object PdpPriceMaskGetPriceTextFingerprint : Fingerprint(
 object PriceSwapTileProbe : Fingerprint(
     definingClass = "Lcom/lazada/android/component/recommendation/been/component/JustForYouV2Component;",
     name = "setItemDiscountPrice",
-    returnType = "V",
+    returnType = "Z",
     parameters = listOf("Ljava/lang/String;"),
 )
