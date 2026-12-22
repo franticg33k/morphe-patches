@@ -76,7 +76,7 @@ val showRealPriceOnListsPatch = bytecodePatch(
 ) {
     compatibleWith(COMPATIBILITY_DARAZ)
 
-    val method = JustForYouV2ComponentFingerprint.method
+    val method: MutableMethod = JustForYouV2ComponentFingerprint.method
     swapIn(method, PRICE_SWAPS[0])
 }
 
@@ -88,7 +88,7 @@ val showRealPriceOnListsV11Patch = bytecodePatch(
 ) {
     compatibleWith(COMPATIBILITY_DARAZ)
 
-    val method = JustForYouV11ComponentFingerprint.method
+    val method: MutableMethod = JustForYouV11ComponentFingerprint.method
     swapIn(method, PRICE_SWAPS[1])
 }
 
@@ -100,7 +100,7 @@ val showRealPriceOnListsRecommendPatch = bytecodePatch(
 ) {
     compatibleWith(COMPATIBILITY_DARAZ)
 
-    val method = RecommendJustForYouV2ComponentFingerprint.method
+    val method: MutableMethod = RecommendJustForYouV2ComponentFingerprint.method
     swapIn(method, PRICE_SWAPS[2])
 }
 
