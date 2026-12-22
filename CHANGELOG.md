@@ -1,3 +1,9 @@
+## [1.9.0-dev.3](https://github.com/franticg33k/morphe-patches/compare/v1.9.0-dev.2...v1.9.0-dev.3) (2026-12-22)
+
+### 🐛 Bug Fixes
+
+* **daraz:** drop listings tile price-swap (compiler quirk); ship ads+QoL+SRP+PDP ([1f0701f](https://github.com/franticg33k/morphe-patches/commit/1f0701f43c0a812bb18bb1374f65b7880262cd6e))
+
 ## [1.9.0-dev.2](https://github.com/franticg33k/morphe-patches/compare/v1.9.0-dev.1...v1.9.0-dev.2) (2026-12-22)
 
 ### 🐛 Bug Fixes
