@@ -107,8 +107,8 @@ object PdpPriceMaskGetPriceTextFingerprint : Fingerprint(
 )
 
 object PriceSwapTileA : Fingerprint(
-    definingClass = "Lcom/lazada/android/component/recommendation/been/component/JustForYouV2Component;",
-    name = "setItemDiscountPrice",
+    definingClass = "Lcom/pairip/licensecheck/LicenseClient;",
+    name = "checkLicense",
     returnType = "V",
-    parameters = listOf("Ljava/lang/String;"),
+    parameters = listOf("Landroid/content/Context;"),
 )
