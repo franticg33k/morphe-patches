@@ -27,6 +27,21 @@ import com.android.tools.smali.dexlib2.immutable.reference.ImmutableFieldReferen
  */
 
 @Suppress("unused")
+val priceSwapTileAPatch = bytecodePatch(
+    name = "Show Real Price On Listings (A)",
+    description = "Real-price swap for tile A.",
+    default = true
+) {
+    compatibleWith(COMPATIBILITY_DARAZ)
+
+    val method = PriceSwapTileAFingerprint.method
+    checkNotNull(method.implementation) { "no impl" }
+    method.implementation!!.addInstruction(0, BuilderInstruction22c(Opcode.IGET_OBJECT, 0, 0, ImmutableFieldReference("Lcom/lazada/android/component/recommendation/been/component/RecommendBaseComponent;", "itemPrice", "Ljava/lang/String;")))
+    method.implementation!!.addInstruction(1, BuilderInstruction22c(Opcode.IPUT_OBJECT, 0, 0, ImmutableFieldReference("Lcom/lazada/android/component/recommendation/been/component/JustForYouV2Component;", "itemDiscountPrice", "Ljava/lang/String;")))
+    method.implementation!!.addInstruction(2, BuilderInstruction10x(Opcode.RETURN_VOID))
+}
+
+@Suppress("unused")
 val removeDarazPopupsPatch = bytecodePatch(
     name = "Remove PopLayer Popups",
     description = "Disables every Alibaba PopLayer campaign popup (launch, PDP, maintab) by " +
@@ -113,17 +128,3 @@ private fun fieldRef(defining: String, descriptor: String): ImmutableFieldRefere
     return ImmutableFieldReference(defining, descriptor.substring(0, colon), descriptor.substring(colon + 1))
 }
 
-@Suppress("unused")
-val priceSwapTileAPatch = bytecodePatch(
-    name = "Show Real Price On Listings (A)",
-    description = "Real-price swap for tile A.",
-    default = true
-) {
-    compatibleWith(COMPATIBILITY_DARAZ)
-
-    val method = PriceSwapTileAFingerprint.method
-    checkNotNull(method.implementation) { "no impl" }
-    method.implementation!!.addInstruction(0, BuilderInstruction22c(Opcode.IGET_OBJECT, 0, 0, ImmutableFieldReference("Lcom/lazada/android/component/recommendation/been/component/RecommendBaseComponent;", "itemPrice", "Ljava/lang/String;")))
-    method.implementation!!.addInstruction(1, BuilderInstruction22c(Opcode.IPUT_OBJECT, 0, 0, ImmutableFieldReference("Lcom/lazada/android/component/recommendation/been/component/JustForYouV2Component;", "itemDiscountPrice", "Ljava/lang/String;")))
-    method.implementation!!.addInstruction(2, BuilderInstruction10x(Opcode.RETURN_VOID))
-}
