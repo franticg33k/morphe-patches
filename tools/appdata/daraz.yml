@@ -65,15 +65,15 @@ fingerprints:
       PostNotificationPermission.c, the single static entry raising the POST_NOTIFICATIONS
       dialog; anchored on its own literal, obfuscated name not pinned.
 
-  - name: JustForYouV2ComponentFingerprint
+  - name: PriceSwapTileA
     definingClass: Lcom/lazada/android/component/recommendation/been/component/JustForYouV2Component;
     method: setItemDiscountPrice
     parameters: [Ljava/lang/String;]
-  - name: JustForYouV11ComponentFingerprint
+  - name: PriceSwapTileB
     definingClass: Lcom/lazada/android/component/recommendation/been/componentnew/JustForYouV11Component;
     method: setItemDiscountPrice
     parameters: [Ljava/lang/String;]
-  - name: RecommendJustForYouV2ComponentFingerprint
+  - name: RecommendPriceSwapTileA
     definingClass: Lcom/lazada/android/recommend/been/component/JustForYouV2Component;
     method: setItemDiscountPrice
     parameters: [Ljava/lang/String;]

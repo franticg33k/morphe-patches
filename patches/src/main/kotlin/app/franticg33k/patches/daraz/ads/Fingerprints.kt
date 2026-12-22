@@ -81,19 +81,19 @@ object NotificationPromptFingerprint : Fingerprint(
  * The three listing-tile components that carry `setItemDiscountPrice`. Same stable setter name,
  * so each is pinned to its own non-obfuscated definingClass.
  */
-object JustForYouV2ComponentFingerprint : Fingerprint(
+object PriceSwapTileA : Fingerprint(
     definingClass = "Lcom/lazada/android/component/recommendation/been/component/JustForYouV2Component;",
     name = "setItemDiscountPrice",
     parameters = listOf("Ljava/lang/String;"),
 )
 
-object JustForYouV11ComponentFingerprint : Fingerprint(
+object PriceSwapTileB : Fingerprint(
     definingClass = "Lcom/lazada/android/component/recommendation/been/componentnew/JustForYouV11Component;",
     name = "setItemDiscountPrice",
     parameters = listOf("Ljava/lang/String;"),
 )
 
-object RecommendJustForYouV2ComponentFingerprint : Fingerprint(
+object PriceSwapTileC : Fingerprint(
     definingClass = "Lcom/lazada/android/recommend/been/component/JustForYouV2Component;",
     name = "setItemDiscountPrice",
     parameters = listOf("Ljava/lang/String;"),
@@ -119,9 +119,4 @@ object PdpPriceMaskGetPriceTextFingerprint : Fingerprint(
     definingClass = "Lcom/lazada/android/pdp/sections/pricemaskv1/PriceMaskV1SectionModel;",
     name = "getPriceText",
     returnType = "Ljava/lang/String;",
-)
-object ControlFingerprint : Fingerprint(
-    definingClass = "Lcom/lazada/android/component/recommendation/been/component/JustForYouV2Component;",
-    name = "setItemDiscountPrice",
-    parameters = listOf("Ljava/lang/String;"),
 )
