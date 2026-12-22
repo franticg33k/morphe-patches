@@ -2,7 +2,6 @@ package app.franticg33k.patches.daraz.ads
 
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.franticg33k.patches.daraz.shared.Constants.COMPATIBILITY_DARAZ
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -29,91 +28,6 @@ import com.android.tools.smali.dexlib2.immutable.reference.ImmutableStringRefere
  * per hierarchy (the two `component` packages share one RecommendBaseComponent; the `recommend`
  * package has its own).
  */
-
-private val ITEM_PRICE = "itemPrice:Ljava/lang/String;"
-private val ITEM_DISCOUNT_PRICE = "itemDiscountPrice:Ljava/lang/String;"
-
-private class PriceSwap(
-    val self: String,
-    val base: String,
-)
-
-private val PRICE_SWAPS = listOf(
-    PriceSwap(
-        self = "Lcom/lazada/android/component/recommendation/been/component/JustForYouV2Component;",
-        base = "Lcom/lazada/android/component/recommendation/been/component/RecommendBaseComponent;",
-    ),
-    PriceSwap(
-        self = "Lcom/lazada/android/component/recommendation/been/componentnew/JustForYouV11Component;",
-        base = "Lcom/lazada/android/component/recommendation/been/component/RecommendBaseComponent;",
-    ),
-    PriceSwap(
-        self = "Lcom/lazada/android/recommend/been/component/JustForYouV2Component;",
-        base = "Lcom/lazada/android/recommend/been/component/RecommendBaseComponent;",
-    ),
-)
-
-private fun fieldRef(defining: String, descriptor: String): ImmutableFieldReference {
-    val colon = descriptor.lastIndexOf(':')
-    return ImmutableFieldReference(defining, descriptor.substring(0, colon), descriptor.substring(colon + 1))
-}
-
-@Suppress("unused")
-val showRealPriceOnListsPatch = bytecodePatch(
-    name = "Show Real Price On Listings",
-    description = "Listing tiles render itemDiscountPrice (the promo price) as the main price. " +
-        "Each tile component's setItemDiscountPrice is rewritten to copy itemPrice (the real " +
-        "price) into it instead, so every listing tile shows the real price.",
-    default = true
-) {
-    compatibleWith(COMPATIBILITY_DARAZ)
-
-    val method = JustForYouV2ComponentFingerprint.method
-    swapIn(method, PRICE_SWAPS[0])
-}
-
-@Suppress("unused")
-val showRealPriceOnListsV11Patch = bytecodePatch(
-    name = "Show Real Price On Listings (V11)",
-    description = "Same real-price swap for the JustForYouV11 tile component.",
-    default = true
-) {
-    compatibleWith(COMPATIBILITY_DARAZ)
-
-    val method = JustForYouV11ComponentFingerprint.method
-    swapIn(method, PRICE_SWAPS[1])
-}
-
-@Suppress("unused")
-val showRealPriceOnListsRecommendPatch = bytecodePatch(
-    name = "Show Real Price On Listings (Recommend)",
-    description = "Same real-price swap for the recommend-package JustForYouV2 tile component.",
-    default = true
-) {
-    compatibleWith(COMPATIBILITY_DARAZ)
-
-    val method = RecommendJustForYouV2ComponentFingerprint.method
-    swapIn(method, PRICE_SWAPS[2])
-}
-
-private fun swapIn(method: MutableMethod, swap: PriceSwap) {
-    val implementation = checkNotNull(method.implementation) {
-        "Daraz: setItemDiscountPrice has no implementation"
-    }
-    if (AccessFlags.STATIC.isSet(method.accessFlags)) {
-        throw PatchException("Daraz: setItemDiscountPrice became static; the swap reads the receiver")
-    }
-    // v0 is dead at entry (the original body only touches p1/p0), so it is the scratch.
-    implementation.addInstruction(
-        0,
-        BuilderInstruction22c(Opcode.IGET_OBJECT, 0, 0, fieldRef(swap.base, ITEM_PRICE)),
-    )
-    implementation.addInstruction(
-        1,
-        BuilderInstruction22c(Opcode.IPUT_OBJECT, 0, 0, fieldRef(swap.self, ITEM_DISCOUNT_PRICE)),
-    )
-    implementation.addInstruction(2, BuilderInstruction10x(Opcode.RETURN_VOID))
-}
 
 /**
  * Search results page: the SRP DX parser writes the promo price ("priceShow") into the
