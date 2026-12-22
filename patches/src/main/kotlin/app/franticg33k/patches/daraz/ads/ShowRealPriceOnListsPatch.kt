@@ -2,6 +2,7 @@ package app.franticg33k.patches.daraz.ads
 
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.franticg33k.patches.daraz.shared.Constants.COMPATIBILITY_DARAZ
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -74,7 +75,7 @@ val showRealPriceOnListsPatch = bytecodePatch(
     swapIn(RecommendJustForYouV2ComponentFingerprint.method, PRICE_SWAPS[2])
 }
 
-private fun swapIn(method: com.android.tools.smali.dexlib2.iface.Method, swap: PriceSwap) {
+private fun swapIn(method: MutableMethod, swap: PriceSwap) {
     val implementation = checkNotNull(method.implementation) {
         "Daraz: setItemDiscountPrice has no implementation"
     }
