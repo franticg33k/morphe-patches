@@ -1,0 +1,226 @@
+# Provide Pro-Immersive watching (com.providepro.adfreemini) - fingerprint set.
+#
+# Mirrors the Kotlin Fingerprint objects in:
+#   patches/src/main/kotlin/app/franticg33k/patches/providepro/premium/Fingerprints.kt
+#   patches/src/main/kotlin/app/franticg33k/patches/providepro/analytics/Fingerprints.kt
+#
+# Verified against 1.4.1 (versionCode 31, arm64-v8a). Static and packaging verified only:
+# no device or emulator was attached, so nothing here is runtime evidence.
+#
+# The two Dart AOT native patches are deliberately absent from `fingerprints` (same convention
+# as prismatica.yml): they locate bytes inside lib/arm64-v8a/libapp.so with unique instruction
+# anchors and assert them in code (see shared/DartSnapshot.kt):
+#
+#  - premium/UnlockPremiumPatch.kt:
+#      0x36a430  entitlement initializer: add x0,x22,#0x30 (false) -> #0x20 (true)
+#      0x3ba760  entitlement writer: NOP both guards of the VIP=true/lifetime path
+#      0x3ba7c4  entitlement writer expiry: NOP the expiry guard -> lifetime sentinel
+#  - ads/RemoveAdsPatch.kt:
+#      0x27641c  central ad show gate: NOP tbnz at 0x276424 so every request skips to 0x276428
+#
+# Both anchors occur exactly once in the pristine 1.4.1 snapshot (sha256
+# 74d6d673e93bb9ed04cc3dd36cf77c47db8182997c36f5bb70b652d449123167), and the patch throws a
+# PatchException with observed bytes and recovery guidance on drift.
+
+package: com.providepro.adfreemini
+appName: 'Provide Pro-Immersive watching'
+version: '1.4.1'
+pinnedVersions: ['1.4.1']
+extracted: apks/extracted/providepro
+
+fingerprints:
+  # ---- PairIP Play Store licensing (premium companion) ------------------------------------
+  # Application is com.pairip.application.Application; removeProvideproLicenseCheckPatch stubs
+  # these four methods and manifest/RemoveLicenseActivityPatch removes LicenseActivity and
+  # com.android.vending.CHECK_LICENSE.
+  - name: PairipCheckLicenseFingerprint
+    definingClass: Lcom/pairip/licensecheck/LicenseClient;
+    method: checkLicense
+    returnType: V
+    parameters: [Landroid/content/Context;]
+
+  - name: PairipProcessResponseFingerprint
+    definingClass: Lcom/pairip/licensecheck/LicenseClient;
+    method: processResponse
+    returnType: V
+    parameters: [I, Landroid/os/Bundle;]
+
+  - name: PairipValidateResponseFingerprint
+    definingClass: Lcom/pairip/licensecheck/LicenseResponseHelper;
+    method: validateResponse
+    returnType: V
+    parameters: [Landroid/os/Bundle;, Ljava/lang/String;]
+
+  - name: PairipHandleErrorFingerprint
+    definingClass: Lcom/pairip/licensecheck/LicenseClient;
+    method: handleError
+    returnType: V
+    parameters: [Lcom/pairip/licensecheck/LicenseCheckException;]
+
+  # ---- Firebase Analytics -----------------------------------------------------------------
+  # removeProvideproAnalyticsPatch returns early from all four. The manifest patch adds
+  # application-level firebase_analytics_collection_enabled=false (plus ad-id/SSAID flags).
+  - name: FirebaseAnalyticsLogEventFingerprint
+    definingClass: Lcom/google/firebase/analytics/FirebaseAnalytics;
+    method: logEvent
+    returnType: V
+    parameters: [Ljava/lang/String;, Landroid/os/Bundle;]
+
+  - name: FirebaseAnalyticsSetCollectionFingerprint
+    definingClass: Lcom/google/firebase/analytics/FirebaseAnalytics;
+    method: setAnalyticsCollectionEnabled
+    returnType: V
+    parameters: [Z]
+
+  - name: FirebaseAnalyticsSetUserIdFingerprint
+    definingClass: Lcom/google/firebase/analytics/FirebaseAnalytics;
+    method: setUserId
+    returnType: V
+    parameters: [Ljava/lang/String;]
+
+  - name: FirebaseAnalyticsSetUserPropertyFingerprint
+    definingClass: Lcom/google/firebase/analytics/FirebaseAnalytics;
+    method: setUserProperty
+    returnType: V
+    parameters: [Ljava/lang/String;, Ljava/lang/String;]
+
+  # ---- Firebase Crashlytics ---------------------------------------------------------------
+  # All return early; the manifest patch adds firebase_crashlytics_collection_enabled=false,
+  # which DataCollectionArbiter reads at startup. Both setter overloads are covered so Dart
+  # cannot turn collection back on.
+  - name: FirebaseCrashlyticsLogFingerprint
+    definingClass: Lcom/google/firebase/crashlytics/FirebaseCrashlytics;
+    method: log
+    returnType: V
+    parameters: [Ljava/lang/String;]
+
+  - name: FirebaseCrashlyticsRecordExceptionFingerprint
+    definingClass: Lcom/google/firebase/crashlytics/FirebaseCrashlytics;
+    method: recordException
+    returnType: V
+    parameters: [Ljava/lang/Throwable;]
+
+  - name: FirebaseCrashlyticsRecordExceptionCustomFingerprint
+    definingClass: Lcom/google/firebase/crashlytics/FirebaseCrashlytics;
+    method: recordException
+    returnType: V
+    parameters: [Ljava/lang/Throwable;, Lcom/google/firebase/crashlytics/CustomKeysAndValues;]
+
+  - name: FirebaseCrashlyticsSetCollectionBooleanFingerprint
+    definingClass: Lcom/google/firebase/crashlytics/FirebaseCrashlytics;
+    method: setCrashlyticsCollectionEnabled
+    returnType: V
+    parameters: [Ljava/lang/Boolean;]
+
+  - name: FirebaseCrashlyticsSetCollectionPrimitiveFingerprint
+    definingClass: Lcom/google/firebase/crashlytics/FirebaseCrashlytics;
+    method: setCrashlyticsCollectionEnabled
+    returnType: V
+    parameters: [Z]
+
+  - name: FirebaseCrashlyticsSetUserIdFingerprint
+    definingClass: Lcom/google/firebase/crashlytics/FirebaseCrashlytics;
+    method: setUserId
+    returnType: V
+    parameters: [Ljava/lang/String;]
+
+  # ---- AppsFlyer ---------------------------------------------------------------------------
+  # AFa1tSDK is the concrete AppsFlyerLib returned by AppsFlyerLib.getInstance() and is used by
+  # the Flutter plugin and native ad SDKs. init returns p0 (this) unchanged; the rest are voided.
+  - name: AppsFlyerInitFingerprint
+    definingClass: Lcom/appsflyer/internal/AFa1tSDK;
+    method: init
+    returnType: Lcom/appsflyer/AppsFlyerLib;
+    parameters: [Ljava/lang/String;, Lcom/appsflyer/AppsFlyerConversionListener;, Landroid/content/Context;]
+
+  - name: AppsFlyerStartContextFingerprint
+    definingClass: Lcom/appsflyer/internal/AFa1tSDK;
+    method: start
+    returnType: V
+    parameters: [Landroid/content/Context;]
+
+  - name: AppsFlyerStartContextStringFingerprint
+    definingClass: Lcom/appsflyer/internal/AFa1tSDK;
+    method: start
+    returnType: V
+    parameters: [Landroid/content/Context;, Ljava/lang/String;]
+
+  - name: AppsFlyerStartWithListenerFingerprint
+    definingClass: Lcom/appsflyer/internal/AFa1tSDK;
+    method: start
+    returnType: V
+    parameters: [Landroid/content/Context;, Ljava/lang/String;, Lcom/appsflyer/attribution/AppsFlyerRequestListener;]
+
+  - name: AppsFlyerLogEventFingerprint
+    definingClass: Lcom/appsflyer/internal/AFa1tSDK;
+    method: logEvent
+    returnType: V
+    parameters: [Landroid/content/Context;, Ljava/lang/String;, Ljava/util/Map;]
+
+  - name: AppsFlyerLogEventWithListenerFingerprint
+    definingClass: Lcom/appsflyer/internal/AFa1tSDK;
+    method: logEvent
+    returnType: V
+    parameters: [Landroid/content/Context;, Ljava/lang/String;, Ljava/util/Map;, Lcom/appsflyer/attribution/AppsFlyerRequestListener;]
+
+  - name: AppsFlyerLogAdRevenueFingerprint
+    definingClass: Lcom/appsflyer/internal/AFa1tSDK;
+    method: logAdRevenue
+    returnType: V
+    parameters: [Lcom/appsflyer/AFAdRevenueData;, Ljava/util/Map;]
+
+  - name: AppsFlyerLogSessionFingerprint
+    definingClass: Lcom/appsflyer/internal/AFa1tSDK;
+    method: logSession
+    returnType: V
+    parameters: [Landroid/content/Context;]
+
+  - name: AppsFlyerSetCustomerIdFingerprint
+    definingClass: Lcom/appsflyer/internal/AFa1tSDK;
+    method: setCustomerIdAndLogSession
+    returnType: V
+    parameters: [Ljava/lang/String;, Landroid/content/Context;]
+
+  - name: AppsFlyerValidateInAppFingerprint
+    definingClass: Lcom/appsflyer/internal/AFa1tSDK;
+    method: validateAndLogInAppPurchase
+    returnType: V
+    parameters: [Landroid/content/Context;, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, Ljava/util/Map;]
+
+  - name: AppsFlyerValidateInAppDetailsFingerprint
+    definingClass: Lcom/appsflyer/internal/AFa1tSDK;
+    method: validateAndLogInAppPurchase
+    returnType: V
+    parameters: [Lcom/appsflyer/AFPurchaseDetails;, Ljava/util/Map;, Lcom/appsflyer/AppsFlyerInAppPurchaseValidationCallback;]
+
+  # Flutter plugin initSdk is short-circuited to Result.success("success") so it never touches
+  # AppsFlyerLib; Dart still completes its startup call without registering a listener.
+  - name: AppsFlyerPluginInitSdkFingerprint
+    definingClass: Lcom/appsflyer/appsflyersdk/AppsflyerSdkPlugin;
+    method: initSdk
+    returnType: V
+    parameters: [Lio/flutter/plugin/common/MethodCall;, 'Lio/flutter/plugin/common/MethodChannel$Result;']
+
+compiledLiterals:
+  - fingerprint: PairipCheckLicenseFingerprint
+    literals: [Lcom/pairip/licensecheck/LicenseClient;, Lcom/pairip/licensecheck/LicenseResponseHelper;]
+  - fingerprint: FirebaseAnalyticsLogEventFingerprint
+    literals: [Lcom/google/firebase/analytics/FirebaseAnalytics;]
+  - fingerprint: FirebaseCrashlyticsLogFingerprint
+    literals: [Lcom/google/firebase/crashlytics/FirebaseCrashlytics;]
+  - fingerprint: AppsFlyerInitFingerprint
+    literals: [Lcom/appsflyer/internal/AFa1tSDK;]
+  - fingerprint: AppsFlyerPluginInitSdkFingerprint
+    literals: [Lcom/appsflyer/appsflyersdk/AppsflyerSdkPlugin;, 'Lio/flutter/plugin/common/MethodChannel$Result;']
+  - fingerprint: DisableTrackingManifestPatch
+    literals:
+      - firebase_analytics_collection_enabled
+      - firebase_crashlytics_collection_enabled
+      - google_analytics_adid_collection_enabled
+      - google_analytics_ssaid_collection_enabled
+      - android.permission.READ_PHONE_STATE
+      - com.google.android.gms.permission.AD_ID
+      - android.permission.ACCESS_ADSERVICES_AD_ID
+      - android.permission.ACCESS_ADSERVICES_ATTRIBUTION
+      - android.permission.ACCESS_ADSERVICES_TOPICS
+      - com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE

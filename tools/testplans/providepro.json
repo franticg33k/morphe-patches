@@ -1,0 +1,17 @@
+{
+  "name": "providepro",
+  "package": "com.providepro.adfreemini",
+  "launchWaitSeconds": 40,
+  "settleSeconds": 3,
+  "prewarmScrolls": 0,
+  "scroll": {
+    "x": 540,
+    "yFrom": 1800,
+    "yTo": 600,
+    "durationMs": 280,
+    "settleMs": 900
+  },
+  "steps": [],
+  "markers": [],
+  "slots": []
+}
