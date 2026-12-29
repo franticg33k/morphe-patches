@@ -14,8 +14,10 @@ import app.morphe.patcher.patch.rawResourcePatch
  * --------------------
  * The app's ad layer is Flutter/Dart (`lib/arm64-v8a/libapp.so`); the native TopOn/Pangle/
  * Smaato/Tramini classes are only plugin bindings. The central ad-request/show function starts
- * at 0x276298 and has nine call sites (app-open, channel/content and rewarded-video placements).
- * Every request converges here before any ad SDK call:
+ * at 0x276298 and has ten direct call sites (app-open, channel/content, rewarded-video and
+ * helper/placement paths). Every placement request converges here before any ad SDK call; the
+ * format is selected only after this gate, so app-open, interstitial, rewarded and the
+ * config-driven native-format placement page all share it:
  *
  *     0x276418  bl    0x2b8930          ; fetch the entitlement/settings object
  *     0x27641c  ldur  w1, [x0, #39]     ; VIP flag (same +39 field UnlockPremiumPatch writes)
@@ -35,11 +37,14 @@ import app.morphe.patcher.patch.rawResourcePatch
  * then always falls through into the existing skip path at 0x276428, which completes the ad
  * callback with `false` and returns null - exactly what the app already does for a VIP user.
  * The ad path at 0x27645c becomes unreachable from this gate, and because this is the single
- * central gate, all nine placements are covered without touching the ad SDK classes.
+ * central gate, all ten call sites (and every configured format dispatched from it) are
+ * covered without touching the ad SDK classes.
  *
  * This intentionally does not depend on UnlockPremiumPatch: the gate is neutralised even if
  * only the ads patch is selected. It also does not touch the ad SDK's manifest/components, so
- * the rest of the app's plugin registration stays intact.
+ * the rest of the app's plugin registration stays intact. No banner ad format exists in the
+ * app's ad-format enum; the non-full-screen SDK bindings are mediation plugins, and static
+ * xref analysis found no separate app-level ad display path outside this gate.
  *
  * Evidence and status
  * -------------------
@@ -51,8 +56,8 @@ import app.morphe.patcher.patch.rawResourcePatch
  * set is re-signed and rebuilds cleanly.
  *
  * runtime: NOT exercised. No device or emulator was observed while writing this patch, so it is
- * statically and packaging-verified only. Confirm on-device that app-open, channel and rewarded
- * placements no longer display an ad.
+ * statically and packaging-verified only. Confirm on-device that app-open, interstitial,
+ * channel, rewarded and native-format placements no longer display an ad.
  */
 
 private val AD_GATE_ANCHOR = hexBytes(
@@ -72,11 +77,11 @@ private val RECOVERY_HINT =
 @Suppress("unused")
 val removeProvideproAdsPatch = rawResourcePatch(
     name = "Remove Ads",
-    description = "Blocks all full-screen ads in Provide Pro by NOP'ing the central Dart ad " +
-        "show gate in libapp.so (0x276424: tbnz w1,#4 -> nop), so every app-open, channel and " +
-        "rewarded placement takes the existing VIP/skip path at 0x276428 and returns no ad. " +
-        "Pinned to 1.4.1 arm64-v8a by a unique 12-byte anchor, length-preserving, and idempotent. " +
-        "Statically and packaging verified on 1.4.1; not yet exercised on a device.",
+    description = "Blocks Provide Pro's ads by NOP'ing the central Dart ad show gate in " +
+        "libapp.so (0x276424: tbnz w1,#4 -> nop), so every app-open, interstitial, channel, " +
+        "rewarded and native-format placement takes the existing VIP/skip path at 0x276428 and " +
+        "returns no ad. Pinned to 1.4.1 arm64-v8a by a unique 12-byte anchor, length-preserving, " +
+        "and idempotent. Statically and packaging verified on 1.4.1; not yet exercised on a device.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PROVIDEPRO)
