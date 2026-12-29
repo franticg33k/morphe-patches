@@ -1,3 +1,9 @@
+## [1.9.0-dev.6](https://github.com/franticg33k/morphe-patches/compare/v1.9.0-dev.5...v1.9.0-dev.6) (2026-12-29)
+
+### ✨ New Features
+
+* **providepro:** add premium, ads and analytics patches ([b066439](https://github.com/franticg33k/morphe-patches/commit/b066439011983f1fc8bd5569e6f96705f9acd7ce))
+
 ## [1.9.0-dev.5](https://github.com/franticg33k/morphe-patches/compare/v1.9.0-dev.4...v1.9.0-dev.5) (2026-12-22)
 
 ### 🐛 Bug Fixes

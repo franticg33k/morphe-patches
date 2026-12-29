@@ -5,7 +5,7 @@ A collection of [Morphe](https://morphe.software) patches for apps I use.
 ## Patches
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.9.0-dev.5](https://github.com/franticg33k/morphe-patches/releases/tag/v1.9.0-dev.5)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;45 patches total
+> **[v1.9.0-dev.6](https://github.com/franticg33k/morphe-patches/releases/tag/v1.9.0-dev.6)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;51 patches total
 <details open>
 <summary>📦 Nepalipatro&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -14,6 +14,26 @@ A collection of [Morphe](https://morphe.software) patches for apps I use.
 |----------|----------------|-----------|
 | [Block Ad Server](#block-ad-server) | Stops Nepali Patro's ads. Eight byte-asserted edits to libapp.so plus an in-place host rewrite: the ad-only host ads-delivery.nepalipatro.com.np is rewritten to an unresolvable .xx domain of the same length; the interstitial_html dispatch in the ad-queue callback is retargeted so the full-screen page is never pushed; showHtmlInterstitialAdDialog - the single function that raises the HTML interstitial roadblock - is stubbed out; the popup/popup_html branch is forced down the app's own 'blocked' return; and the five raster formats (slider, banner, popup, card_view, circular) are dropped to the build's own empty-widget tail, so the image creatives Remove Ads cannot see - they are fetched by Dart through CachedNetworkImage, not by a WebView - are never requested at all. The host rewrite alone is not enough: the ad URLs are also cached in SharedPreferences under PREF_SLIDER_DATA, and whether to present the shell at all comes from remote config, which the app rewrites on every launch. Pairs with Remove Ads, which stops the HTML creatives and the AdMob interstitials. |  |
 | [Remove Ads](#remove-ads) | Disables both ad stacks in Nepali Patro: Google Mobile Ads (AdMob) and the first-party flutter_adserver HTML ad server. AdMob's method-channel entry point is short-circuited for every load and show call so no ad is ever created, and the WebView loaders the ad server uses are neutralised - loadData and loadDataWithBaseUrl become no-ops, while loadUrl only refuses the ads-delivery.nepalipatro.com.np host and data: URLs so normal in-app browsing keeps working. |  |
+
+</details>
+
+<details open>
+<summary>📦 Provide Pro-Immersive watching&nbsp;&nbsp;•&nbsp;&nbsp;6 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 1.4.1 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Disable Tracking Manifest](#disable-tracking-manifest) | Adds application-level firebase_analytics_collection_enabled=false, firebase_crashlytics_collection_enabled=false and Ad ID/SSAID collection flags, sets the existing activity-level Firebase Analytics flag to false, and removes tracking permissions (READ_PHONE_STATE, AD_ID, ACCESS_ADSERVICES_* and install-referrer). Keeps Firebase Core and Remote Config intact. Static and packaging verified on 1.4.1; not yet exercised on a device. |  |
+| [Remove Ads](#remove-ads) | Blocks all full-screen ads in Provide Pro by NOP'ing the central Dart ad show gate in libapp.so (0x276424: tbnz w1,#4 -> nop), so every app-open, channel and rewarded placement takes the existing VIP/skip path at 0x276428 and returns no ad. Pinned to 1.4.1 arm64-v8a by a unique 12-byte anchor, length-preserving, and idempotent. Statically and packaging verified on 1.4.1; not yet exercised on a device. |  |
+| [Remove Analytics / Tracking](#remove-analytics-tracking) | Disables Firebase Analytics, Firebase Crashlytics and AppsFlyer collection in Provide Pro's dex bytecode: all event/crash/session/purchase logging and collection setters become no-ops, AppsFlyer init returns without initialising and Flutter's initSdk returns success early. Firebase Core and Remote Config stay functional. Paired with DisableTrackingManifestPatch for the manifest flags and tracking permissions. Static and packaging verified on 1.4.1; not yet exercised on a device. |  |
+| [Remove License Activity](#remove-license-activity) | Removes the PairIP LicenseActivity, LicenseContentProvider (if present) and the com.android.vending.CHECK_LICENSE permission from AndroidManifest.xml, so a re-signed Provide Pro APK does not launch the PairIP licence/paywall dialog. Static and packaging verified on 1.4.1; not yet exercised on a device. |  |
+| [Remove License Check](#remove-license-check) | Bypasses the PairIP Google Play licensing check so Provide Pro runs without a valid Play Store license after re-signing. Stubs LicenseClient.checkLicense, processResponse, handleError and LicenseResponseHelper.validateResponse. Static and packaging verified on 1.4.1; not yet exercised on a device. |  |
+| [Unlock Premium / Lifetime](#unlock-premium-lifetime) | Unlocks Provide Pro's VIP/lifetime tier in the Dart AOT snapshot (libapp.so): forces the entitlement initializer to build VIP=true, NOPs both guards of the single entitlement writer so it always stores VIP=true on field +39, and NOPs its expiry guard so field +43 gets the lifetime sentinel. Pinned to 1.4.1 arm64-v8a by unique byte anchors, length-preserving, and idempotent. Statically and packaging verified on 1.4.1; not yet exercised on a device. |  |
 
 </details>
 
