@@ -29,6 +29,84 @@
       "options": []
     },
     {
+      "name": "Disable Native Ad SDKs",
+      "description": "Stubs Ludo World's native ad bridge and Facebook Audience Network wrapper entry points (AppActivity init/load/show/banner methods; FacebookAds, InterstitialAds and BannerAds initAds/loadAds/showAds) with return-void. This blocks native ad SDK initialization and prefetch, including the direct onNewIntent prefetch path, while keeping constructors and destroy() for lifecycle cleanup. Works with the Remove Ads JS patch. Static and packaging verified on 2.1.10; not yet exercised on a device.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.tencent.ludosuperstar",
+          "name": "Ludo World",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3949AB",
+          "signatures": null,
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Native Analytics",
+      "description": "Stubs Ludo World's native analytics bridges: AppActivity.EventTracking, MSDKEventReport, SetScreenName and SetUserProperty, plus LudoAnalytics' Firebase event/screen/user-property/FirstReport and MSDK initialize/event-report methods all return immediately. Keeps AppActivity.initSDK, login, IAP, push and Firebase Messaging configuration intact. Static and packaging verified on 2.1.10; not yet exercised on a device.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.tencent.ludosuperstar",
+          "name": "Ludo World",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3949AB",
+          "signatures": null,
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Tracking Manifest",
+      "description": "Adds application-level firebase_analytics_collection_enabled=false, firebase_crashlytics_collection_enabled=false and Google Analytics Ad ID/SSAID collection flags, and removes READ_PHONE_STATE, READ_LOGS, AD_ID and install-referrer permissions from Ludo World's manifest. Keeps Firebase Core/Messaging, IMSDK and Facebook components intact so login and notifications keep working. Static and packaging verified on 2.1.10; not yet exercised on a device.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.tencent.ludosuperstar",
+          "name": "Ludo World",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3949AB",
+          "signatures": null,
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Disable Tracking Manifest",
       "description": "Adds application-level firebase_analytics_collection_enabled=false, firebase_crashlytics_collection_enabled=false and Ad ID/SSAID collection flags, sets the existing activity-level Firebase Analytics flag to false, and removes tracking permissions (READ_PHONE_STATE, AD_ID, ACCESS_ADSERVICES_* and install-referrer). Keeps Firebase Core and Remote Config intact. Static and packaging verified on 1.4.1; not yet exercised on a device.",
       "default": true,
@@ -137,6 +215,58 @@
       "options": []
     },
     {
+      "name": "Expose GM Tool",
+      "description": "Forces Ludo World's GamePanel GM gate open so the game's built-in GM/debug panel is available during a match. The panel sets local dice values and adds local prop counts for offline/computer games. Online matches use server-returned dice and server-owned rewards/inventory, so this does not grant online currency, gems or purchases. Static and packaging verified on 2.1.10; not yet exercised on a device.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.tencent.ludosuperstar",
+          "name": "Ludo World",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3949AB",
+          "signatures": null,
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove Ads",
+      "description": "Removes Ludo World's client-side ads at the Cocos JS ad manager: AdsAppCtrl and AdsMiniCtrl invoke the reward callback directly instead of loading/showing a native ad, report loaded=true so UI stays enabled, and make rewarded/interstitial/banner loaders and ITopManager's Android ad bridge no-ops. A rewarded button therefore runs its existing reward callback without an ad video. Client-side only: the server's acceptance of the resulting reward RPC is not verified. Paired with Disable Native Ad SDKs for the native Facebook ads wrappers. Static and packaging verified on 2.1.10; not yet exercised on a device.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.tencent.ludosuperstar",
+          "name": "Ludo World",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3949AB",
+          "signatures": null,
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Remove Ads",
       "description": "Disables both ad stacks in Nepali Patro: Google Mobile Ads (AdMob) and the first-party flutter_adserver HTML ad server. AdMob's method-channel entry point is short-circuited for every load and show call so no ad is ever created, and the WebView loaders the ad server uses are neutralised - loadData and loadDataWithBaseUrl become no-ops, while loadUrl only refuses the ads-delivery.nepalipatro.com.np host and data: URLs so normal in-app browsing keeps working.",
       "default": true,
@@ -204,6 +334,32 @@
           "targets": [
             {
               "version": "1.4.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove Analytics / Tracking",
+      "description": "Disables Ludo World's JavaScript reporting: inserts an early return into FirebaseEventTrack, MSDKEventTrack, SNSReport (notify/report/exit), TsdkFacade's BadJS hook, ITopManager's analytics bridges and TSDK's notifySNSReport/setupBadJs functions. Paired with Disable Native Analytics for AppActivity/LudoAnalytics and Disable Tracking Manifest for Firebase/GA collection flags and tracking permissions. Static and packaging verified on 2.1.10; not yet exercised on a device.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.tencent.ludosuperstar",
+          "name": "Ludo World",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3949AB",
+          "signatures": null,
+          "targets": [
+            {
+              "version": null,
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
