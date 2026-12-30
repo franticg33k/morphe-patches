@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-30T09:28:37",
-  "description": "## [1.9.0-dev.7](https://github.com/franticg33k/morphe-patches/compare/v1.9.0-dev.6...v1.9.0-dev.7) (2026-12-30)\n\n### 🐛 Bug Fixes\n\n* **marriage:** re-pin ad reward site for 2.8.58 ([e78b0be](https://github.com/franticg33k/morphe-patches/commit/e78b0bef7f86c6dd156560f48b78a5a5de58f0b6))",
-  "download_url": "https://github.com/franticg33k/morphe-patches/releases/download/v1.9.0-dev.7/patches-1.9.0-dev.7.mpp",
+  "created_at": "2026-12-30T10:29:42",
+  "description": "## [1.9.0-dev.8](https://github.com/franticg33k/morphe-patches/compare/v1.9.0-dev.7...v1.9.0-dev.8) (2026-12-30)\n\n### ✨ New Features\n\n* **ludosuperstar:** add ad, analytics and GM tool patches ([df23f0a](https://github.com/franticg33k/morphe-patches/commit/df23f0a52e8e082293fe3d5b23c63cd268267abd))",
+  "download_url": "https://github.com/franticg33k/morphe-patches/releases/download/v1.9.0-dev.8/patches-1.9.0-dev.8.mpp",
   "signature_download_url": "",
-  "version": "1.9.0-dev.7"
+  "version": "1.9.0-dev.8"
 }

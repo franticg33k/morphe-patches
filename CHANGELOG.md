@@ -1,3 +1,9 @@
+## [1.9.0-dev.8](https://github.com/franticg33k/morphe-patches/compare/v1.9.0-dev.7...v1.9.0-dev.8) (2026-12-30)
+
+### ✨ New Features
+
+* **ludosuperstar:** add ad, analytics and GM tool patches ([df23f0a](https://github.com/franticg33k/morphe-patches/commit/df23f0a52e8e082293fe3d5b23c63cd268267abd))
+
 ## [1.9.0-dev.7](https://github.com/franticg33k/morphe-patches/compare/v1.9.0-dev.6...v1.9.0-dev.7) (2026-12-30)
 
 ### 🐛 Bug Fixes
