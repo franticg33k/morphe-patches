@@ -1,3 +1,10 @@
+## [1.9.0-dev.9](https://github.com/franticg33k/morphe-patches/compare/v1.9.0-dev.8...v1.9.0-dev.9) (2026-12-30)
+
+### 🐛 Bug Fixes
+
+* **ludosuperstar:** bypass forced update popup ([2ad7c50](https://github.com/franticg33k/morphe-patches/commit/2ad7c504120b8f284e357a042423219c2b056a9c))
+* **ludosuperstar:** pin supported app version ([972caee](https://github.com/franticg33k/morphe-patches/commit/972caeefc8b3e6f353364b82a38449ecd300017a))
+
 ## [1.9.0-dev.8](https://github.com/franticg33k/morphe-patches/compare/v1.9.0-dev.7...v1.9.0-dev.8) (2026-12-30)
 
 ### ✨ New Features
