@@ -29,6 +29,32 @@
       "options": []
     },
     {
+      "name": "Bypass Forced Update Popup",
+      "description": "Skips only Ludo World 2.1.10's forced Google Play dialog with Upgrade and Exit Game buttons. Keeps remote version checks, optional update prompts and ad-free reward callbacks unchanged. Static and packaging verified on 2.1.10; not yet exercised on a device.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.tencent.ludosuperstar",
+          "name": "Ludo World",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3949AB",
+          "signatures": null,
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Disable Native Ad SDKs",
       "description": "Stubs Ludo World's native ad bridge and Facebook Audience Network wrapper entry points (AppActivity init/load/show/banner methods; FacebookAds, InterstitialAds and BannerAds initAds/loadAds/showAds) with return-void. This blocks native ad SDK initialization and prefetch, including the direct onNewIntent prefetch path, while keeping constructors and destroy() for lifecycle cleanup. Works with the Remove Ads JS patch. Static and packaging verified on 2.1.10; not yet exercised on a device.",
       "default": true,
