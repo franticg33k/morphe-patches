@@ -21,6 +21,11 @@ A collection of [Morphe](https://morphe.software) patches for apps I use.
 <summary>📦 Ludo World&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
 <br>
 
+**🎯 Supported versions:**
+
+| 2.1.10 |
+| :---: |
+
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Bypass Forced Update Popup](#bypass-forced-update-popup) | Skips only Ludo World 2.1.10's forced Google Play dialog with Upgrade and Exit Game buttons. Keeps remote version checks, optional update prompts and ad-free reward callbacks unchanged. Static and packaging verified on 2.1.10; not yet exercised on a device. |  |
