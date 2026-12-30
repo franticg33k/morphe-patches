@@ -1,3 +1,9 @@
+## [1.9.0-dev.7](https://github.com/franticg33k/morphe-patches/compare/v1.9.0-dev.6...v1.9.0-dev.7) (2026-12-30)
+
+### 🐛 Bug Fixes
+
+* **marriage:** re-pin ad reward site for 2.8.58 ([e78b0be](https://github.com/franticg33k/morphe-patches/commit/e78b0bef7f86c6dd156560f48b78a5a5de58f0b6))
+
 ## [1.9.0-dev.6](https://github.com/franticg33k/morphe-patches/compare/v1.9.0-dev.5...v1.9.0-dev.6) (2026-12-29)
 
 ### ✨ New Features
