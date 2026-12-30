@@ -24,8 +24,8 @@ import java.util.logging.Logger
  *     traps on, so if the flow ever reached it the failure is loud rather than a wild jump.
  *
  *  2. The bytes are located by signature, never by raw offset. Every site is a hex needle taken
- *     from a disassembly of the build it was verified on (2.8.45) and must match **exactly
- *     once**; zero matches and two matches both throw. This is the same rule as a dex
+ *     from a disassembly of the build it was verified on (2.8.58; originally 2.8.45) and must
+ *     match **exactly once**; zero matches and two matches both throw. This is the same rule as a dex
  *     fingerprint's "exactly one method" (AGENTS.md section 3, rules 1 and 2), applied to a
  *     byte blob.
  *
@@ -34,7 +34,7 @@ import java.util.logging.Logger
  *     does not appear to verify it at load time, but a stale hash makes the file unparseable by
  *     `hermes-dec`, which is the tool the next person will reach for.
  *
- * The site tables are pinned to HBC v96 / Marriage 2.8.45. An app update shifts every offset in
+ * The site tables are pinned to HBC v96 / Marriage 2.8.58. An app update shifts every offset in
  * the file, so the first thing an update does is fail here - which is the intended behaviour:
  * re-disassemble, re-locate the function, re-pin the signature.
  */

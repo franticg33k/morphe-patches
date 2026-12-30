@@ -29,7 +29,7 @@ A collection of [Morphe](https://morphe.software) patches for apps I use.
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Disable Tracking Manifest](#disable-tracking-manifest) | Adds application-level firebase_analytics_collection_enabled=false, firebase_crashlytics_collection_enabled=false and Ad ID/SSAID collection flags, sets the existing activity-level Firebase Analytics flag to false, and removes tracking permissions (READ_PHONE_STATE, AD_ID, ACCESS_ADSERVICES_* and install-referrer). Keeps Firebase Core and Remote Config intact. Static and packaging verified on 1.4.1; not yet exercised on a device. |  |
-| [Remove Ads](#remove-ads) | Blocks all full-screen ads in Provide Pro by NOP'ing the central Dart ad show gate in libapp.so (0x276424: tbnz w1,#4 -> nop), so every app-open, channel and rewarded placement takes the existing VIP/skip path at 0x276428 and returns no ad. Pinned to 1.4.1 arm64-v8a by a unique 12-byte anchor, length-preserving, and idempotent. Statically and packaging verified on 1.4.1; not yet exercised on a device. |  |
+| [Remove Ads](#remove-ads) | Blocks Provide Pro's ads by NOP'ing the central Dart ad show gate in libapp.so (0x276424: tbnz w1,#4 -> nop), so every app-open, interstitial, channel, rewarded and native-format placement takes the existing VIP/skip path at 0x276428 and returns no ad. Pinned to 1.4.1 arm64-v8a by a unique 12-byte anchor, length-preserving, and idempotent. Statically and packaging verified on 1.4.1; not yet exercised on a device. |  |
 | [Remove Analytics / Tracking](#remove-analytics-tracking) | Disables Firebase Analytics, Firebase Crashlytics and AppsFlyer collection in Provide Pro's dex bytecode: all event/crash/session/purchase logging and collection setters become no-ops, AppsFlyer init returns without initialising and Flutter's initSdk returns success early. Firebase Core and Remote Config stay functional. Paired with DisableTrackingManifestPatch for the manifest flags and tracking permissions. Static and packaging verified on 1.4.1; not yet exercised on a device. |  |
 | [Remove License Activity](#remove-license-activity) | Removes the PairIP LicenseActivity, LicenseContentProvider (if present) and the com.android.vending.CHECK_LICENSE permission from AndroidManifest.xml, so a re-signed Provide Pro APK does not launch the PairIP licence/paywall dialog. Static and packaging verified on 1.4.1; not yet exercised on a device. |  |
 | [Remove License Check](#remove-license-check) | Bypasses the PairIP Google Play licensing check so Provide Pro runs without a valid Play Store license after re-signing. Stubs LicenseClient.checkLicense, processResponse, handleError and LicenseResponseHelper.validateResponse. Static and packaging verified on 1.4.1; not yet exercised on a device. |  |
@@ -183,7 +183,7 @@ A collection of [Morphe](https://morphe.software) patches for apps I use.
 
 **🎯 Supported versions:**
 
-| 2.8.45 |
+| 2.8.58 |
 | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
