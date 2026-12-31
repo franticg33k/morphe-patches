@@ -5,7 +5,7 @@ A collection of [Morphe](https://morphe.software) patches for apps I use.
 ## Patches
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.9.0-dev.9](https://github.com/franticg33k/morphe-patches/releases/tag/v1.9.0-dev.9)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;62 patches total
+> **[v1.9.0-dev.10](https://github.com/franticg33k/morphe-patches/releases/tag/v1.9.0-dev.10)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;61 patches total
 <details open>
 <summary>📦 Nepalipatro&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -18,7 +18,7 @@ A collection of [Morphe](https://morphe.software) patches for apps I use.
 </details>
 
 <details open>
-<summary>📦 Ludo World&nbsp;&nbsp;•&nbsp;&nbsp;8 patches</summary>
+<summary>📦 Ludo World&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -32,7 +32,6 @@ A collection of [Morphe](https://morphe.software) patches for apps I use.
 | [Disable Native Ad SDKs](#disable-native-ad-sdks) | Stubs Ludo World's native ad bridge and Facebook Audience Network wrapper entry points (AppActivity init/load/show/banner methods; FacebookAds, InterstitialAds and BannerAds initAds/loadAds/showAds) with return-void. This blocks native ad SDK initialization and prefetch, including the direct onNewIntent prefetch path, while keeping constructors and destroy() for lifecycle cleanup. Works with the Remove Ads JS patch. Static and packaging verified on 2.1.10; not yet exercised on a device. |  |
 | [Disable Native Analytics](#disable-native-analytics) | Stubs Ludo World's native analytics bridges: AppActivity.EventTracking, MSDKEventReport, SetScreenName and SetUserProperty, plus LudoAnalytics' Firebase event/screen/user-property/FirstReport and MSDK initialize/event-report methods all return immediately. Keeps AppActivity.initSDK, login, IAP, push and Firebase Messaging configuration intact. Static and packaging verified on 2.1.10; not yet exercised on a device. |  |
 | [Disable Tracking Manifest](#disable-tracking-manifest) | Adds application-level firebase_analytics_collection_enabled=false, firebase_crashlytics_collection_enabled=false and Google Analytics Ad ID/SSAID collection flags, and removes READ_PHONE_STATE, READ_LOGS, AD_ID and install-referrer permissions from Ludo World's manifest. Keeps Firebase Core/Messaging, IMSDK and Facebook components intact so login and notifications keep working. Static and packaging verified on 2.1.10; not yet exercised on a device. |  |
-| [Experiment Unity Bundle](#experiment-unity-bundle) | Temporary packaging experiment: replaces the 2.1.20 HeroesMain bundle with an exact validated raw-payload variant, then recognizes it on re-patch. |  |
 | [Expose GM Tool](#expose-gm-tool) | Forces Ludo World's GamePanel GM gate open so the game's built-in GM/debug panel is available during a match. The panel sets local dice values and adds local prop counts for offline/computer games. Online matches use server-returned dice and server-owned rewards/inventory, so this does not grant online currency, gems or purchases. Static and packaging verified on 2.1.10; not yet exercised on a device. |  |
 | [Remove Ads](#remove-ads) | Removes Ludo World's client-side ads at the Cocos JS ad manager: AdsAppCtrl and AdsMiniCtrl invoke the reward callback directly instead of loading/showing a native ad, report loaded=true so UI stays enabled, and make rewarded/interstitial/banner loaders and ITopManager's Android ad bridge no-ops. A rewarded button therefore runs its existing reward callback without an ad video. Client-side only: the server's acceptance of the resulting reward RPC is not verified. Paired with Disable Native Ad SDKs for the native Facebook ads wrappers. Static and packaging verified on 2.1.10; not yet exercised on a device. |  |
 | [Remove Analytics / Tracking](#remove-analytics-tracking) | Disables Ludo World's JavaScript reporting: inserts an early return into FirebaseEventTrack, MSDKEventTrack, SNSReport (notify/report/exit), TsdkFacade's BadJS hook, ITopManager's analytics bridges and TSDK's notifySNSReport/setupBadJs functions. Paired with Disable Native Analytics for AppActivity/LudoAnalytics and Disable Tracking Manifest for Firebase/GA collection flags and tracking permissions. Static and packaging verified on 2.1.10; not yet exercised on a device. |  |

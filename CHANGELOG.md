@@ -1,3 +1,9 @@
+## [1.9.0-dev.10](https://github.com/franticg33k/morphe-patches/compare/v1.9.0-dev.9...v1.9.0-dev.10) (2026-12-31)
+
+### ✨ New Features
+
+* **roaming:** implement ads, analytics and client-side data patches ([0cdc7db](https://github.com/franticg33k/morphe-patches/commit/0cdc7db9414e1d0638ed40f307f2bea1a52eb92d))
+
 ## [1.9.0-dev.9](https://github.com/franticg33k/morphe-patches/compare/v1.9.0-dev.8...v1.9.0-dev.9) (2026-12-30)
 
 ### 🐛 Bug Fixes

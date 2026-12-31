@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.9.0-dev.9",
+  "version": "1.9.0-dev.10",
   "patches": [
     {
       "name": "Block Ad Server",
@@ -230,32 +230,6 @@
             },
             {
               "version": "2.45.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Experiment Unity Bundle",
-      "description": "Temporary packaging experiment: replaces the 2.1.20 HeroesMain bundle with an exact validated raw-payload variant, then recognizes it on re-patch.",
-      "default": false,
-      "dependencies": [],
-      "compatiblePackages": [
-        {
-          "packageName": "com.tencent.ludosuperstar",
-          "name": "Ludo World",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#3949AB",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "2.1.10",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
