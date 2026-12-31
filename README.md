@@ -5,7 +5,7 @@ A collection of [Morphe](https://morphe.software) patches for apps I use.
 ## Patches
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.9.0-dev.9](https://github.com/franticg33k/morphe-patches/releases/tag/v1.9.0-dev.9)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;58 patches total
+> **[v1.9.0-dev.9](https://github.com/franticg33k/morphe-patches/releases/tag/v1.9.0-dev.9)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;62 patches total
 <details open>
 <summary>📦 Nepalipatro&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -18,7 +18,7 @@ A collection of [Morphe](https://morphe.software) patches for apps I use.
 </details>
 
 <details open>
-<summary>📦 Ludo World&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
+<summary>📦 Ludo World&nbsp;&nbsp;•&nbsp;&nbsp;8 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -32,6 +32,7 @@ A collection of [Morphe](https://morphe.software) patches for apps I use.
 | [Disable Native Ad SDKs](#disable-native-ad-sdks) | Stubs Ludo World's native ad bridge and Facebook Audience Network wrapper entry points (AppActivity init/load/show/banner methods; FacebookAds, InterstitialAds and BannerAds initAds/loadAds/showAds) with return-void. This blocks native ad SDK initialization and prefetch, including the direct onNewIntent prefetch path, while keeping constructors and destroy() for lifecycle cleanup. Works with the Remove Ads JS patch. Static and packaging verified on 2.1.10; not yet exercised on a device. |  |
 | [Disable Native Analytics](#disable-native-analytics) | Stubs Ludo World's native analytics bridges: AppActivity.EventTracking, MSDKEventReport, SetScreenName and SetUserProperty, plus LudoAnalytics' Firebase event/screen/user-property/FirstReport and MSDK initialize/event-report methods all return immediately. Keeps AppActivity.initSDK, login, IAP, push and Firebase Messaging configuration intact. Static and packaging verified on 2.1.10; not yet exercised on a device. |  |
 | [Disable Tracking Manifest](#disable-tracking-manifest) | Adds application-level firebase_analytics_collection_enabled=false, firebase_crashlytics_collection_enabled=false and Google Analytics Ad ID/SSAID collection flags, and removes READ_PHONE_STATE, READ_LOGS, AD_ID and install-referrer permissions from Ludo World's manifest. Keeps Firebase Core/Messaging, IMSDK and Facebook components intact so login and notifications keep working. Static and packaging verified on 2.1.10; not yet exercised on a device. |  |
+| [Experiment Unity Bundle](#experiment-unity-bundle) | Temporary packaging experiment: replaces the 2.1.20 HeroesMain bundle with an exact validated raw-payload variant, then recognizes it on re-patch. |  |
 | [Expose GM Tool](#expose-gm-tool) | Forces Ludo World's GamePanel GM gate open so the game's built-in GM/debug panel is available during a match. The panel sets local dice values and adds local prop counts for offline/computer games. Online matches use server-returned dice and server-owned rewards/inventory, so this does not grant online currency, gems or purchases. Static and packaging verified on 2.1.10; not yet exercised on a device. |  |
 | [Remove Ads](#remove-ads) | Removes Ludo World's client-side ads at the Cocos JS ad manager: AdsAppCtrl and AdsMiniCtrl invoke the reward callback directly instead of loading/showing a native ad, report loaded=true so UI stays enabled, and make rewarded/interstitial/banner loaders and ITopManager's Android ad bridge no-ops. A rewarded button therefore runs its existing reward callback without an ad video. Client-side only: the server's acceptance of the resulting reward RPC is not verified. Paired with Disable Native Ad SDKs for the native Facebook ads wrappers. Static and packaging verified on 2.1.10; not yet exercised on a device. |  |
 | [Remove Analytics / Tracking](#remove-analytics-tracking) | Disables Ludo World's JavaScript reporting: inserts an early return into FirebaseEventTrack, MSDKEventTrack, SNSReport (notify/report/exit), TsdkFacade's BadJS hook, ITopManager's analytics bridges and TSDK's notifySNSReport/setupBadJs functions. Paired with Disable Native Analytics for AppActivity/LudoAnalytics and Disable Tracking Manifest for Firebase/GA collection flags and tracking permissions. Static and packaging verified on 2.1.10; not yet exercised on a device. |  |
@@ -84,6 +85,23 @@ A collection of [Morphe](https://morphe.software) patches for apps I use.
 | [Remove Ads](#remove-ads) | Blocks all ad display in Provide Lite by forcing the app's central ad gate (in libapp.so) to always take its 'skip' path. Two branch instructions are rewritten to unconditional skips: the global 'ad enabled' flag check (tbz -> b #skip) and the interstitial/rewarded cooldown gate (b.ge -> b #skip). Verified on v1.4.6 (Dart 3.7.0, arm64, obfuscated) — no ad-show invocation is reached. |  |
 | [Remove License Activity](#remove-license-activity) | Removes the PairIP LicenseActivity and LicenseContentProvider from AndroidManifest.xml and the com.android.vending.CHECK_LICENSE permission, so the app runs without a valid Play Store license (required because the APK is re-signed during patching). |  |
 | [Unlock Premium](#unlock-premium) | Patches the Dart AOT-compiled libapp.so to unlock all premium / VIP features. Forces the VIP state to always be true by rewriting the constant-pool loads (add xN, x22, #0x30 -> add xN, x22, #0x20) inside the cacheIsVipKey readers (getter + 3 callers). Verified on v1.4.6 (Dart 3.7.0, arm64, obfuscated) — flutter.cacheIsVipKey=true on device. |  |
+
+</details>
+
+<details open>
+<summary>📦 0Roaming&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 16.1.3 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Remove Ads](#remove-ads) | Removes 0Roaming's first-party ads: skips the ad fetch in RemoteConsole.loadAdvertisement, returns null from AdvertisementResponse.getAdvertisements, and stubs MainLocationFragment.a2 so the main-screen banner renderer never shows the local guide banner or any remote ad banner. Other screens remain functional. Static and packaging verified on 16.1.3; runtime not yet exercised on a device. |  |
+| [Remove Analytics / Tracking](#remove-analytics-tracking) | Disables 0Roaming's built-in analytics and telemetry: AnalyticsController's three upload wrappers and RemoteConsole's four upload endpoints return null (uploadBuriedPoint, uploadStatSource, uploadStatus, uploadUsage), and o7.a's local event collector q and periodic upload scheduler x become no-ops. Normal API metadata and account functionality stay intact. Static and packaging verified on 16.1.3; runtime not yet exercised on a device. |  |
+| [Unlimited / Free Data (Client-Side)](#unlimited-free-data-client-side) | Bypasses 0Roaming's client-side data quota and time enforcement: OrderController.getRemainDataFromCos reports 1024 GB remaining, OrderController.checkTimeExpired becomes a no-op, and TaskProcessor's queued expiry handlers are skipped. Only client-side quota/time enforcement is bypassed; carrier and server-side enforcement (plan provisioning, activation, network quota and account expiry) remains and can still block data. Static and packaging verified on 16.1.3; runtime not yet exercised on a device. |  |
 
 </details>
 

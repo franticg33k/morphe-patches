@@ -1,0 +1,151 @@
+# 0Roaming (com.redteamobile.roaming) 16.1.3 - fingerprint set.
+#
+# Mirrors the Kotlin fingerprints under
+# patches/src/main/kotlin/app/franticg33k/patches/roaming/{ads,analytics,premium}/Fingerprints.kt.
+#
+# 0Roaming is a native Java/Kotlin Android app with first-party ads and telemetry:
+#   * ads: AdvertisementResponse.getAdvertisements, RemoteConsole.loadAdvertisement and
+#     MainLocationFragment.a2 (single renderer for the local guide and remote ad banner);
+#   * analytics: AnalyticsController upload wrappers, RemoteConsole upload endpoints and
+#     o7.a's local event collector q / periodic upload scheduler x;
+#   * client-side data limits: OrderController.getRemainDataFromCos,
+#     OrderController.checkTimeExpired and TaskProcessor's queued expiry handlers.
+#
+# Matcher semantics as in nepalipatro.yml: strings is an AND over substring containment and
+# forces a non-empty body; name is exact equality; omitted parameters is unconstrained.
+# Every target class and method name below is readable (non-obfuscated) in this version, so the
+# fingerprints pin the exact defining class, method name, return type and parameter list.
+
+package: com.redteamobile.roaming
+appName: '0Roaming'
+version: '16.1.3'
+pinnedVersions: ['16.1.3']
+extracted: apks/extracted/roaming
+
+fingerprints:
+  # --- ads -------------------------------------------------------------------------------
+  - name: AdvertisementResponseGetAdvertisementsFingerprint
+    definingClass: Lcom/redteamobile/masterbase/remote/model/AdvertisementResponse;
+    method: getAdvertisements
+    returnType: Ljava/util/List;
+    parameters: []
+    note: >-
+      Returns the parsed server ad list. Callers such as AllLocationsFragment$f.b already treat
+      null as "no ads"; the patch returns null here as a defensive chokepoint.
+
+  - name: RemoteConsoleLoadAdvertisementFingerprint
+    definingClass: Lcom/redteamobile/masterbase/remote/RemoteConsole;
+    method: loadAdvertisement
+    returnType: Lcom/redteamobile/masterbase/remote/model/AdvertisementResponse;
+    parameters: []
+    note: >-
+      Network fetch for the ad payload. Returning null skips the HTTP request; RequestServerTask
+      routes a null response to onFailure without showing an error toast.
+
+  - name: MainLocationBannerFingerprint
+    definingClass: Lcom/redteamobile/roaming/fragments/MainLocationFragment;
+    method: a2
+    returnType: V
+    parameters: [Ljava/util/List;]
+    note: >-
+      Single banner renderer for MainLocationFragment. F1() passes three local guide banners and
+      b0() forwards remote ads; a2 is the only code that makes the banner view visible (the XML
+      default is gone). Stubbing it suppresses both ad sources.
+
+  # --- analytics / tracking --------------------------------------------------------------
+  - name: AnalyticsControllerUploadBuriedPointDataFingerprint
+    definingClass: Lcom/redteamobile/masterbase/core/controller/AnalyticsController;
+    method: uploadBuriedPointData
+    returnType: Lcom/redteamobile/masterbase/remote/model/BaseResponse;
+    parameters: [Ljava/util/List;]
+
+  - name: AnalyticsControllerUploadStatSourceFingerprint
+    definingClass: Lcom/redteamobile/masterbase/core/controller/AnalyticsController;
+    method: uploadStatSource
+    returnType: Lcom/redteamobile/masterbase/remote/model/BaseResponse;
+    parameters: [Ljava/util/List;]
+
+  - name: AnalyticsControllerUploadUsageFingerprint
+    definingClass: Lcom/redteamobile/masterbase/core/controller/AnalyticsController;
+    method: uploadUsage
+    returnType: Lcom/redteamobile/masterbase/remote/model/BaseResponse;
+    parameters: [Ljava/util/List;]
+
+  - name: RemoteConsoleUploadBuriedPointFingerprint
+    definingClass: Lcom/redteamobile/masterbase/remote/RemoteConsole;
+    method: uploadBuriedPoint
+    returnType: Lcom/redteamobile/masterbase/remote/model/BaseResponse;
+    parameters: [Ljava/util/List;]
+
+  - name: RemoteConsoleUploadStatSourceFingerprint
+    definingClass: Lcom/redteamobile/masterbase/remote/RemoteConsole;
+    method: uploadStatSource
+    returnType: Lcom/redteamobile/masterbase/remote/model/BaseResponse;
+    parameters: [Ljava/util/List;, Ljava/lang/String;]
+
+  - name: RemoteConsoleUploadStatusFingerprint
+    definingClass: Lcom/redteamobile/masterbase/remote/RemoteConsole;
+    method: uploadStatus
+    returnType: Lcom/redteamobile/masterbase/remote/model/BaseResponse;
+    parameters: [Ljava/util/ArrayList;]
+
+  - name: RemoteConsoleUploadUsageFingerprint
+    definingClass: Lcom/redteamobile/masterbase/remote/RemoteConsole;
+    method: uploadUsage
+    returnType: Lcom/redteamobile/masterbase/remote/model/BaseResponse;
+    parameters: [Ljava/util/List;]
+
+  - name: AnalyticsUtilsQueueFingerprint
+    definingClass: Lo7/a;
+    method: q
+    returnType: V
+    parameters: [Ljava/util/LinkedHashMap;, Ljava/lang/String;, Z]
+    note: >-
+      Local AnalyticsUtils event collector. q builds an EventDataModel, caches it under
+      redtea_upload_ha_data and schedules an upload; every event helper funnels through it.
+
+  - name: AnalyticsUtilsScheduleFingerprint
+    definingClass: Lo7/a;
+    method: x
+    returnType: V
+    parameters: [Landroid/content/Context;]
+    note: >-
+      Schedules the periodic AnalyticsUtils usage upload runnable from MainActivity and the
+      plan receivers.
+
+  # --- client-side data / time limits ----------------------------------------------------
+  - name: OrderControllerGetRemainDataFromCosFingerprint
+    definingClass: Lcom/redteamobile/masterbase/core/controller/OrderController;
+    method: getRemainDataFromCos
+    returnType: F
+    parameters: [Lcom/redteamobile/masterbase/remote/model/OrderModel;]
+    note: >-
+      Remaining data in MB. The patch returns 1048576.0f (0x49800000), which the app's formatter
+      shows as 1024 GB and which skips the remain == 0 expiry branch in getRemainDataWithCheckOver.
+
+  - name: OrderControllerCheckTimeExpiredFingerprint
+    definingClass: Lcom/redteamobile/masterbase/core/controller/OrderController;
+    method: checkTimeExpired
+    returnType: V
+    parameters: [Lcom/redteamobile/masterbase/remote/model/OrderModel;, J, Z]
+    note: >-
+      Marks an elapsed order OBSOLETE/EXPIRED and queues an expiry task. Turning it into a no-op
+      blocks the client-side time-expiry transition.
+
+  - name: TaskProcessorProcessExpiredForDataTasksFingerprint
+    definingClass: Lcom/redteamobile/masterbase/core/TaskProcessor;
+    method: processExpiredForDataTasks
+    returnType: V
+    parameters: []
+
+  - name: TaskProcessorProcessExpiredFreeTasksFingerprint
+    definingClass: Lcom/redteamobile/masterbase/core/TaskProcessor;
+    method: processExpiredFreeTasks
+    returnType: V
+    parameters: []
+
+  - name: TaskProcessorProcessExpiredTasksFingerprint
+    definingClass: Lcom/redteamobile/masterbase/core/TaskProcessor;
+    method: processExpiredTasks
+    returnType: V
+    parameters: []
