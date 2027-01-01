@@ -1,3 +1,9 @@
+## [1.9.0-dev.12](https://github.com/franticg33k/morphe-patches/compare/v1.9.0-dev.11...v1.9.0-dev.12) (2027-01-01)
+
+### 🐛 Bug Fixes
+
+* **roaming:** bypass ColorOS APK signature check at startup ([b831e82](https://github.com/franticg33k/morphe-patches/commit/b831e8252638e80fb9bca4dea117f4529548e364))
+
 ## [1.9.0-dev.11](https://github.com/franticg33k/morphe-patches/compare/v1.9.0-dev.10...v1.9.0-dev.11) (2027-01-01)
 
 ### 🐛 Bug Fixes
