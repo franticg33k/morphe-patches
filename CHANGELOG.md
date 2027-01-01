@@ -1,3 +1,9 @@
+## [1.9.0-dev.11](https://github.com/franticg33k/morphe-patches/compare/v1.9.0-dev.10...v1.9.0-dev.11) (2027-01-01)
+
+### 🐛 Bug Fixes
+
+* **roaming:** add non-ColorOS launch compatibility ([0daddb5](https://github.com/franticg33k/morphe-patches/commit/0daddb5622cd174108c34334713cc6db83faa7ac))
+
 ## [1.9.0-dev.10](https://github.com/franticg33k/morphe-patches/compare/v1.9.0-dev.9...v1.9.0-dev.10) (2026-12-31)
 
 ### ✨ New Features
