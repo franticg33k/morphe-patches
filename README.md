@@ -5,7 +5,7 @@ A collection of [Morphe](https://morphe.software) patches for apps I use.
 ## Patches
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.9.0-dev.10](https://github.com/franticg33k/morphe-patches/releases/tag/v1.9.0-dev.10)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;61 patches total
+> **[v1.9.0-dev.10](https://github.com/franticg33k/morphe-patches/releases/tag/v1.9.0-dev.10)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;62 patches total
 <details open>
 <summary>📦 Nepalipatro&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -76,19 +76,7 @@ A collection of [Morphe](https://morphe.software) patches for apps I use.
 </details>
 
 <details open>
-<summary>📦 Provide Lite&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
-<br>
-
-| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
-|----------|----------------|-----------|
-| [Remove Ads](#remove-ads) | Blocks all ad display in Provide Lite by forcing the app's central ad gate (in libapp.so) to always take its 'skip' path. Two branch instructions are rewritten to unconditional skips: the global 'ad enabled' flag check (tbz -> b #skip) and the interstitial/rewarded cooldown gate (b.ge -> b #skip). Verified on v1.4.6 (Dart 3.7.0, arm64, obfuscated) — no ad-show invocation is reached. |  |
-| [Remove License Activity](#remove-license-activity) | Removes the PairIP LicenseActivity and LicenseContentProvider from AndroidManifest.xml and the com.android.vending.CHECK_LICENSE permission, so the app runs without a valid Play Store license (required because the APK is re-signed during patching). |  |
-| [Unlock Premium](#unlock-premium) | Patches the Dart AOT-compiled libapp.so to unlock all premium / VIP features. Forces the VIP state to always be true by rewriting the constant-pool loads (add xN, x22, #0x30 -> add xN, x22, #0x20) inside the cacheIsVipKey readers (getter + 3 callers). Verified on v1.4.6 (Dart 3.7.0, arm64, obfuscated) — flutter.cacheIsVipKey=true on device. |  |
-
-</details>
-
-<details open>
-<summary>📦 0Roaming&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
+<summary>📦 0Roaming&nbsp;&nbsp;•&nbsp;&nbsp;4 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -98,9 +86,22 @@ A collection of [Morphe](https://morphe.software) patches for apps I use.
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Remove Ads](#remove-ads) | Removes 0Roaming's first-party ads: skips the ad fetch in RemoteConsole.loadAdvertisement, returns null from AdvertisementResponse.getAdvertisements, and stubs MainLocationFragment.a2 so the main-screen banner renderer never shows the local guide banner or any remote ad banner. Other screens remain functional. Static and packaging verified on 16.1.3; runtime not yet exercised on a device. |  |
-| [Remove Analytics / Tracking](#remove-analytics-tracking) | Disables 0Roaming's built-in analytics and telemetry: AnalyticsController's three upload wrappers and RemoteConsole's four upload endpoints return null (uploadBuriedPoint, uploadStatSource, uploadStatus, uploadUsage), and o7.a's local event collector q and periodic upload scheduler x become no-ops. Normal API metadata and account functionality stay intact. Static and packaging verified on 16.1.3; runtime not yet exercised on a device. |  |
-| [Unlimited / Free Data (Client-Side)](#unlimited-free-data-client-side) | Bypasses 0Roaming's client-side data quota and time enforcement: OrderController.getRemainDataFromCos reports 1024 GB remaining, OrderController.checkTimeExpired becomes a no-op, and TaskProcessor's queued expiry handlers are skipped. Only client-side quota/time enforcement is bypassed; carrier and server-side enforcement (plan provisioning, activation, network quota and account expiry) remains and can still block data. Static and packaging verified on 16.1.3; runtime not yet exercised on a device. |  |
+| [Non-ColorOS Launch Compatibility](#non-coloros-launch-compatibility) | Supplies minimal implementations of the ColorOS-only framework classes that 0Roaming 16.1.3 calls unguarded on non-ColorOS Android 14+ devices, preventing startup NoClassDefFoundError on Samsung and other non-ColorOS phones while ColorOS's own framework classes still take precedence there. Includes com.oplus.wrapper.* (SystemProperties, TelephonyManager, ServiceState, MccTable, Activity, Trace, Debug), com.oplus.content.OplusFeatureConfigManager/OplusRemovableAppInfo, com.oplus.app.IOplusProtectConnection/OplusHansFreezeManager, com.oplus.osense.OsenseResEventClient/BgRunningCallback, com.oplus.view.OplusWindowAttributesManager/ViewRootManager/OplusView, com.oplus.inner.view.WindowManagerWrapper, com.oplus.inner.telephony.TelephonyManagerWrapper, com.oplus.graphics.OplusOutline/OplusOutlineAdapter/OplusPath/OplusPathAdapter/OplusBlurParam, com.oplus.dynamicframerate.DynamicFrameRateManager/AnimationVelocityCalculator, com.oplus.os.OplusBuild/WaveformEffect/LinearmotorVibrator/OplusLockPatternUtils, com.oplus.zoomwindow.OplusZoomWindowInfo/OplusZoomWindowManager, android.app.OplusWhiteListManager, android.content.pm.OplusPackageManager, and android.telephony.OplusOSTelephonyManager/OplusTelephonyManager. They delegate to standard Android APIs or safe no-ops. Static and packaging verified on 16.1.3; app launch and on-device class loading verified on Samsung SM-S918B Android 16, deeper compatibility paths not yet exercised. |  |
+| [Remove Ads](#remove-ads) | Removes 0Roaming's first-party ads: skips the ad fetch in RemoteConsole.loadAdvertisement, returns null from AdvertisementResponse.getAdvertisements, and stubs MainLocationFragment.a2 so the main-screen banner renderer never shows the local guide banner or any remote ad banner. Other screens remain functional. Static and packaging verified on 16.1.3; patched methods runtime-checked via on-device invocations on Samsung Android 16 and app launch verified; full UI flow not yet exercised. |  |
+| [Remove Analytics / Tracking](#remove-analytics-tracking) | Disables 0Roaming's built-in analytics and telemetry: AnalyticsController's three upload wrappers and RemoteConsole's four upload endpoints return null (uploadBuriedPoint, uploadStatSource, uploadStatus, uploadUsage), and o7.a's local event collector q and periodic upload scheduler x become no-ops. Normal API metadata and account functionality stay intact. Static and packaging verified on 16.1.3; patched methods runtime-checked via on-device invocations on Samsung Android 16 and app launch verified; full UI flow not yet exercised. |  |
+| [Unlimited / Free Data (Client-Side)](#unlimited-free-data-client-side) | Bypasses 0Roaming's client-side data quota and time enforcement: OrderController.getRemainDataFromCos reports 1024 GB remaining, OrderController.checkTimeExpired becomes a no-op, and TaskProcessor's queued expiry handlers are skipped. Only client-side quota/time enforcement is bypassed; carrier and server-side enforcement (plan provisioning, activation, network quota and account expiry) remains and can still block data. Static and packaging verified on 16.1.3; patched methods runtime-checked via on-device invocations on Samsung Android 16 and app launch verified; full UI/account flow not yet exercised. |  |
+
+</details>
+
+<details open>
+<summary>📦 Provide Lite&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
+<br>
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Remove Ads](#remove-ads) | Blocks all ad display in Provide Lite by forcing the app's central ad gate (in libapp.so) to always take its 'skip' path. Two branch instructions are rewritten to unconditional skips: the global 'ad enabled' flag check (tbz -> b #skip) and the interstitial/rewarded cooldown gate (b.ge -> b #skip). Verified on v1.4.6 (Dart 3.7.0, arm64, obfuscated) — no ad-show invocation is reached. |  |
+| [Remove License Activity](#remove-license-activity) | Removes the PairIP LicenseActivity and LicenseContentProvider from AndroidManifest.xml and the com.android.vending.CHECK_LICENSE permission, so the app runs without a valid Play Store license (required because the APK is re-signed during patching). |  |
+| [Unlock Premium](#unlock-premium) | Patches the Dart AOT-compiled libapp.so to unlock all premium / VIP features. Forces the VIP state to always be true by rewriting the constant-pool loads (add xN, x22, #0x30 -> add xN, x22, #0x20) inside the cacheIsVipKey readers (getter + 3 callers). Verified on v1.4.6 (Dart 3.7.0, arm64, obfuscated) — flutter.cacheIsVipKey=true on device. |  |
 
 </details>
 

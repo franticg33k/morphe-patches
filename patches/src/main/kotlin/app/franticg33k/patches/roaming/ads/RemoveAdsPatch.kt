@@ -1,5 +1,6 @@
 package app.franticg33k.patches.roaming.ads
 
+import app.franticg33k.patches.roaming.compat.roamingNonColorOsCompatPatch
 import app.franticg33k.patches.roaming.shared.Constants.COMPATIBILITY_ROAMING
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
@@ -13,10 +14,13 @@ val removeRoamingAdsPatch = bytecodePatch(
         "RemoteConsole.loadAdvertisement, returns null from AdvertisementResponse.getAdvertisements, " +
         "and stubs MainLocationFragment.a2 so the main-screen banner renderer never shows the " +
         "local guide banner or any remote ad banner. Other screens remain functional. " +
-        "Static and packaging verified on 16.1.3; runtime not yet exercised on a device.",
+        "Static and packaging verified on 16.1.3; patched methods runtime-checked via " +
+        "on-device invocations on Samsung Android 16 and app launch verified; full UI flow " +
+        "not yet exercised.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_ROAMING)
+    dependsOn(roamingNonColorOsCompatPatch)
 
     execute {
         RemoteConsoleLoadAdvertisementFingerprint.method.addInstructions(0, NULL_RETURN)

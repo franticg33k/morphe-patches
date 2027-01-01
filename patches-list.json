@@ -267,6 +267,32 @@
       "options": []
     },
     {
+      "name": "Non-ColorOS Launch Compatibility",
+      "description": "Supplies minimal implementations of the ColorOS-only framework classes that 0Roaming 16.1.3 calls unguarded on non-ColorOS Android 14+ devices, preventing startup NoClassDefFoundError on Samsung and other non-ColorOS phones while ColorOS's own framework classes still take precedence there. Includes com.oplus.wrapper.* (SystemProperties, TelephonyManager, ServiceState, MccTable, Activity, Trace, Debug), com.oplus.content.OplusFeatureConfigManager/OplusRemovableAppInfo, com.oplus.app.IOplusProtectConnection/OplusHansFreezeManager, com.oplus.osense.OsenseResEventClient/BgRunningCallback, com.oplus.view.OplusWindowAttributesManager/ViewRootManager/OplusView, com.oplus.inner.view.WindowManagerWrapper, com.oplus.inner.telephony.TelephonyManagerWrapper, com.oplus.graphics.OplusOutline/OplusOutlineAdapter/OplusPath/OplusPathAdapter/OplusBlurParam, com.oplus.dynamicframerate.DynamicFrameRateManager/AnimationVelocityCalculator, com.oplus.os.OplusBuild/WaveformEffect/LinearmotorVibrator/OplusLockPatternUtils, com.oplus.zoomwindow.OplusZoomWindowInfo/OplusZoomWindowManager, android.app.OplusWhiteListManager, android.content.pm.OplusPackageManager, and android.telephony.OplusOSTelephonyManager/OplusTelephonyManager. They delegate to standard Android APIs or safe no-ops. Static and packaging verified on 16.1.3; app launch and on-device class loading verified on Samsung SM-S918B Android 16, deeper compatibility paths not yet exercised.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.redteamobile.roaming",
+          "name": "0Roaming",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#D81B60",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "16.1.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Remove Ads",
       "description": "Removes Ludo World's client-side ads at the Cocos JS ad manager: AdsAppCtrl and AdsMiniCtrl invoke the reward callback directly instead of loading/showing a native ad, report loaded=true so UI stays enabled, and make rewarded/interstitial/banner loaders and ITopManager's Android ad bridge no-ops. A rewarded button therefore runs its existing reward callback without an ad video. Client-side only: the server's acceptance of the resulting reward RPC is not verified. Paired with Disable Native Ad SDKs for the native Facebook ads wrappers. Static and packaging verified on 2.1.10; not yet exercised on a device.",
       "default": true,
@@ -372,9 +398,11 @@
     },
     {
       "name": "Remove Ads",
-      "description": "Removes 0Roaming's first-party ads: skips the ad fetch in RemoteConsole.loadAdvertisement, returns null from AdvertisementResponse.getAdvertisements, and stubs MainLocationFragment.a2 so the main-screen banner renderer never shows the local guide banner or any remote ad banner. Other screens remain functional. Static and packaging verified on 16.1.3; runtime not yet exercised on a device.",
+      "description": "Removes 0Roaming's first-party ads: skips the ad fetch in RemoteConsole.loadAdvertisement, returns null from AdvertisementResponse.getAdvertisements, and stubs MainLocationFragment.a2 so the main-screen banner renderer never shows the local guide banner or any remote ad banner. Other screens remain functional. Static and packaging verified on 16.1.3; patched methods runtime-checked via on-device invocations on Samsung Android 16 and app launch verified; full UI flow not yet exercised.",
       "default": true,
-      "dependencies": [],
+      "dependencies": [
+        "BytecodePatch"
+      ],
       "compatiblePackages": [
         {
           "packageName": "com.redteamobile.roaming",
@@ -450,9 +478,11 @@
     },
     {
       "name": "Remove Analytics / Tracking",
-      "description": "Disables 0Roaming's built-in analytics and telemetry: AnalyticsController's three upload wrappers and RemoteConsole's four upload endpoints return null (uploadBuriedPoint, uploadStatSource, uploadStatus, uploadUsage), and o7.a's local event collector q and periodic upload scheduler x become no-ops. Normal API metadata and account functionality stay intact. Static and packaging verified on 16.1.3; runtime not yet exercised on a device.",
+      "description": "Disables 0Roaming's built-in analytics and telemetry: AnalyticsController's three upload wrappers and RemoteConsole's four upload endpoints return null (uploadBuriedPoint, uploadStatSource, uploadStatus, uploadUsage), and o7.a's local event collector q and periodic upload scheduler x become no-ops. Normal API metadata and account functionality stay intact. Static and packaging verified on 16.1.3; patched methods runtime-checked via on-device invocations on Samsung Android 16 and app launch verified; full UI flow not yet exercised.",
       "default": true,
-      "dependencies": [],
+      "dependencies": [
+        "BytecodePatch"
+      ],
       "compatiblePackages": [
         {
           "packageName": "com.redteamobile.roaming",
@@ -1184,9 +1214,11 @@
     },
     {
       "name": "Unlimited / Free Data (Client-Side)",
-      "description": "Bypasses 0Roaming's client-side data quota and time enforcement: OrderController.getRemainDataFromCos reports 1024 GB remaining, OrderController.checkTimeExpired becomes a no-op, and TaskProcessor's queued expiry handlers are skipped. Only client-side quota/time enforcement is bypassed; carrier and server-side enforcement (plan provisioning, activation, network quota and account expiry) remains and can still block data. Static and packaging verified on 16.1.3; runtime not yet exercised on a device.",
+      "description": "Bypasses 0Roaming's client-side data quota and time enforcement: OrderController.getRemainDataFromCos reports 1024 GB remaining, OrderController.checkTimeExpired becomes a no-op, and TaskProcessor's queued expiry handlers are skipped. Only client-side quota/time enforcement is bypassed; carrier and server-side enforcement (plan provisioning, activation, network quota and account expiry) remains and can still block data. Static and packaging verified on 16.1.3; patched methods runtime-checked via on-device invocations on Samsung Android 16 and app launch verified; full UI/account flow not yet exercised.",
       "default": true,
-      "dependencies": [],
+      "dependencies": [
+        "BytecodePatch"
+      ],
       "compatiblePackages": [
         {
           "packageName": "com.redteamobile.roaming",
