@@ -5,7 +5,7 @@ A collection of [Morphe](https://morphe.software) patches for apps I use.
 ## Patches
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.8.2](https://github.com/franticg33k/morphe-patches/releases/tag/v1.8.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;39 patches total
+> **[v1.9.0-dev.12](https://github.com/franticg33k/morphe-patches/releases/tag/v1.9.0-dev.12)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;62 patches total
 <details open>
 <summary>📦 Nepalipatro&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -18,19 +18,78 @@ A collection of [Morphe](https://morphe.software) patches for apps I use.
 </details>
 
 <details open>
+<summary>📦 Ludo World&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 2.1.10 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Bypass Forced Update Popup](#bypass-forced-update-popup) | Skips only Ludo World 2.1.10's forced Google Play dialog with Upgrade and Exit Game buttons. Keeps remote version checks, optional update prompts and ad-free reward callbacks unchanged. Static and packaging verified on 2.1.10; not yet exercised on a device. |  |
+| [Disable Native Ad SDKs](#disable-native-ad-sdks) | Stubs Ludo World's native ad bridge and Facebook Audience Network wrapper entry points (AppActivity init/load/show/banner methods; FacebookAds, InterstitialAds and BannerAds initAds/loadAds/showAds) with return-void. This blocks native ad SDK initialization and prefetch, including the direct onNewIntent prefetch path, while keeping constructors and destroy() for lifecycle cleanup. Works with the Remove Ads JS patch. Static and packaging verified on 2.1.10; not yet exercised on a device. |  |
+| [Disable Native Analytics](#disable-native-analytics) | Stubs Ludo World's native analytics bridges: AppActivity.EventTracking, MSDKEventReport, SetScreenName and SetUserProperty, plus LudoAnalytics' Firebase event/screen/user-property/FirstReport and MSDK initialize/event-report methods all return immediately. Keeps AppActivity.initSDK, login, IAP, push and Firebase Messaging configuration intact. Static and packaging verified on 2.1.10; not yet exercised on a device. |  |
+| [Disable Tracking Manifest](#disable-tracking-manifest) | Adds application-level firebase_analytics_collection_enabled=false, firebase_crashlytics_collection_enabled=false and Google Analytics Ad ID/SSAID collection flags, and removes READ_PHONE_STATE, READ_LOGS, AD_ID and install-referrer permissions from Ludo World's manifest. Keeps Firebase Core/Messaging, IMSDK and Facebook components intact so login and notifications keep working. Static and packaging verified on 2.1.10; not yet exercised on a device. |  |
+| [Expose GM Tool](#expose-gm-tool) | Forces Ludo World's GamePanel GM gate open so the game's built-in GM/debug panel is available during a match. The panel sets local dice values and adds local prop counts for offline/computer games. Online matches use server-returned dice and server-owned rewards/inventory, so this does not grant online currency, gems or purchases. Static and packaging verified on 2.1.10; not yet exercised on a device. |  |
+| [Remove Ads](#remove-ads) | Removes Ludo World's client-side ads at the Cocos JS ad manager: AdsAppCtrl and AdsMiniCtrl invoke the reward callback directly instead of loading/showing a native ad, report loaded=true so UI stays enabled, and make rewarded/interstitial/banner loaders and ITopManager's Android ad bridge no-ops. A rewarded button therefore runs its existing reward callback without an ad video. Client-side only: the server's acceptance of the resulting reward RPC is not verified. Paired with Disable Native Ad SDKs for the native Facebook ads wrappers. Static and packaging verified on 2.1.10; not yet exercised on a device. |  |
+| [Remove Analytics / Tracking](#remove-analytics-tracking) | Disables Ludo World's JavaScript reporting: inserts an early return into FirebaseEventTrack, MSDKEventTrack, SNSReport (notify/report/exit), TsdkFacade's BadJS hook, ITopManager's analytics bridges and TSDK's notifySNSReport/setupBadJs functions. Paired with Disable Native Analytics for AppActivity/LudoAnalytics and Disable Tracking Manifest for Firebase/GA collection flags and tracking permissions. Static and packaging verified on 2.1.10; not yet exercised on a device. |  |
+
+</details>
+
+<details open>
+<summary>📦 Provide Pro-Immersive watching&nbsp;&nbsp;•&nbsp;&nbsp;6 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 1.4.1 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Disable Tracking Manifest](#disable-tracking-manifest) | Adds application-level firebase_analytics_collection_enabled=false, firebase_crashlytics_collection_enabled=false and Ad ID/SSAID collection flags, sets the existing activity-level Firebase Analytics flag to false, and removes tracking permissions (READ_PHONE_STATE, AD_ID, ACCESS_ADSERVICES_* and install-referrer). Keeps Firebase Core and Remote Config intact. Static and packaging verified on 1.4.1; not yet exercised on a device. |  |
+| [Remove Ads](#remove-ads) | Blocks Provide Pro's ads by NOP'ing the central Dart ad show gate in libapp.so (0x276424: tbnz w1,#4 -> nop), so every app-open, interstitial, channel, rewarded and native-format placement takes the existing VIP/skip path at 0x276428 and returns no ad. Pinned to 1.4.1 arm64-v8a by a unique 12-byte anchor, length-preserving, and idempotent. Statically and packaging verified on 1.4.1; not yet exercised on a device. |  |
+| [Remove Analytics / Tracking](#remove-analytics-tracking) | Disables Firebase Analytics, Firebase Crashlytics and AppsFlyer collection in Provide Pro's dex bytecode: all event/crash/session/purchase logging and collection setters become no-ops, AppsFlyer init returns without initialising and Flutter's initSdk returns success early. Firebase Core and Remote Config stay functional. Paired with DisableTrackingManifestPatch for the manifest flags and tracking permissions. Static and packaging verified on 1.4.1; not yet exercised on a device. |  |
+| [Remove License Activity](#remove-license-activity) | Removes the PairIP LicenseActivity, LicenseContentProvider (if present) and the com.android.vending.CHECK_LICENSE permission from AndroidManifest.xml, so a re-signed Provide Pro APK does not launch the PairIP licence/paywall dialog. Static and packaging verified on 1.4.1; not yet exercised on a device. |  |
+| [Remove License Check](#remove-license-check) | Bypasses the PairIP Google Play licensing check so Provide Pro runs without a valid Play Store license after re-signing. Stubs LicenseClient.checkLicense, processResponse, handleError and LicenseResponseHelper.validateResponse. Static and packaging verified on 1.4.1; not yet exercised on a device. |  |
+| [Unlock Premium / Lifetime](#unlock-premium-lifetime) | Unlocks Provide Pro's VIP/lifetime tier in the Dart AOT snapshot (libapp.so): forces the entitlement initializer to build VIP=true, NOPs both guards of the single entitlement writer so it always stores VIP=true on field +39, and NOPs its expiry guard so field +43 gets the lifetime sentinel. Pinned to 1.4.1 arm64-v8a by unique byte anchors, length-preserving, and idempotent. Statically and packaging verified on 1.4.1; not yet exercised on a device. |  |
+
+</details>
+
+<details open>
 <summary>📦 byAir&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
 <br>
 
 **🎯 Supported versions:**
 
-| 2.41.0 | 2.42.0 |
-| :---: | :---: |
+| 2.41.0 | 2.42.0 | 2.45.0 |
+| :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Enable Online Pro](#enable-online-pro) | Experimental companion patch that keeps byAir's online Pro status from being downgraded: forces the pro-status sync to always persist isSubscriber = true into the local user table, so a later RevenueCat refresh or a failed network round-trip cannot turn Pro back off. |  |
 | [Enable Pro](#enable-pro) | Unlocks byAir Pro: forces the RevenueCat entitlement to "subscriber" and marks the local user as a subscriber, which is what the pro banner, flight-details and flight-time gates read. |  |
 | [Remove Update Prompt](#remove-update-prompt) | Removes byAir's forced-update screen ("Pack up for Update! 🚀" / "Update Now") by pinning its version gate to "no update required". byAir fetches a server-side minimum version code on launch and, if your build is older, blocks the whole app behind a non-dismissible screen whose only action opens Google Play. With the gate closed a patched older build keeps running and never calls the min-version endpoint, so you no longer have to re-patch every time byAir ships a release. |  |
+
+</details>
+
+<details open>
+<summary>📦 0Roaming&nbsp;&nbsp;•&nbsp;&nbsp;4 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 16.1.3 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Non-ColorOS Launch Compatibility](#non-coloros-launch-compatibility) | Supplies minimal implementations of the ColorOS-only framework classes that 0Roaming 16.1.3 calls unguarded on non-ColorOS Android 14+ devices, preventing startup NoClassDefFoundError on Samsung and other non-ColorOS phones while ColorOS's own framework classes still take precedence there. Includes com.oplus.wrapper.* (SystemProperties, TelephonyManager, ServiceState, MccTable, Activity, Trace, Debug), com.oplus.content.OplusFeatureConfigManager/OplusRemovableAppInfo, com.oplus.app.IOplusProtectConnection/OplusHansFreezeManager, com.oplus.osense.OsenseResEventClient/BgRunningCallback, com.oplus.view.OplusWindowAttributesManager/ViewRootManager/OplusView, com.oplus.inner.view.WindowManagerWrapper, com.oplus.inner.telephony.TelephonyManagerWrapper, com.oplus.graphics.OplusOutline/OplusOutlineAdapter/OplusPath/OplusPathAdapter/OplusBlurParam, com.oplus.dynamicframerate.DynamicFrameRateManager/AnimationVelocityCalculator, com.oplus.os.OplusBuild/WaveformEffect/LinearmotorVibrator/OplusLockPatternUtils, com.oplus.zoomwindow.OplusZoomWindowInfo/OplusZoomWindowManager, android.app.OplusWhiteListManager, android.content.pm.OplusPackageManager, and android.telephony.OplusOSTelephonyManager/OplusTelephonyManager. They delegate to standard Android APIs or safe no-ops. Also bypasses VersionUtil.isMatchVersion (n7.i0.b), the hardcoded ColorOS APK-signature check that rejects APKs re-signed with the Morphe key and sets the unsupported-device dialog state during startup. Static and packaging verified on 16.1.3; app launch and on-device class loading verified on Samsung SM-S918B Android 16; deeper compatibility paths and the signature-gate bypass not yet runtime-exercised. |  |
+| [Remove Ads](#remove-ads) | Removes 0Roaming's first-party ads: skips the ad fetch in RemoteConsole.loadAdvertisement, returns null from AdvertisementResponse.getAdvertisements, and stubs MainLocationFragment.a2 so the main-screen banner renderer never shows the local guide banner or any remote ad banner. Other screens remain functional. Static and packaging verified on 16.1.3; patched methods runtime-checked via on-device invocations on Samsung Android 16 and app launch verified; full UI flow not yet exercised. |  |
+| [Remove Analytics / Tracking](#remove-analytics-tracking) | Disables 0Roaming's built-in analytics and telemetry: AnalyticsController's three upload wrappers and RemoteConsole's four upload endpoints return null (uploadBuriedPoint, uploadStatSource, uploadStatus, uploadUsage), and o7.a's local event collector q and periodic upload scheduler x become no-ops. Normal API metadata and account functionality stay intact. Static and packaging verified on 16.1.3; patched methods runtime-checked via on-device invocations on Samsung Android 16 and app launch verified; full UI flow not yet exercised. |  |
+| [Unlimited / Free Data (Client-Side)](#unlimited-free-data-client-side) | Bypasses 0Roaming's client-side data quota and time enforcement: OrderController.getRemainDataFromCos reports 1024 GB remaining, OrderController.checkTimeExpired becomes a no-op, and TaskProcessor's queued expiry handlers are skipped. Only client-side quota/time enforcement is bypassed; carrier and server-side enforcement (plan provisioning, activation, network quota and account expiry) remains and can still block data. Static and packaging verified on 16.1.3; patched methods runtime-checked via on-device invocations on Samsung Android 16 and app launch verified; full UI/account flow not yet exercised. |  |
 
 </details>
 
@@ -143,12 +202,27 @@ A collection of [Morphe](https://morphe.software) patches for apps I use.
 </details>
 
 <details open>
+<summary>📦 Daraz&nbsp;&nbsp;•&nbsp;&nbsp;6 patches</summary>
+<br>
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Remove Notification Prompt](#remove-notification-prompt) | Removes the POST_NOTIFICATIONS permission dialog by neutralising PostNotificationPermission.c, the single static entry that raises it. |  |
+| [Remove Order-List Ads](#remove-order-list-ads) | Removes the Chameleon 'advertisement' tile from the Daraz orders tab by neutralising the delegate that builds it, so the ad view is never created. |  |
+| [Remove PopLayer Popups](#remove-poplayer-popups) | Disables every Alibaba PopLayer campaign popup (launch, PDP, maintab) by flipping PopLayer.isValidActivity to return false, the gate every pop consults. |  |
+| [Remove Splash Ads](#remove-splash-ads) | Removes the first-party Mars splash ads from Daraz. Every splash funnel ends in SplashPresenterImpl.onCreateSplashUI; a guard there checks MaterialVO.isAd() and, for ads, takes the app's own onSplashStop early return so no ad UI is ever created. Brand (non-ad) splashes are left intact. |  |
+| [Show Real Price On PDP](#show-real-price-on-pdp) | The PDP pricemask price getter reads the promo price; its "priceText" source literal is swapped to "originalPriceText" so the visible price is the real one. |  |
+| [Show Real Price On Search](#show-real-price-on-search) | SRP cells render the promo price as the main price; the DX parser's "priceShow" source literal is swapped to "originalPriceShow" so the main price is the real one. |  |
+
+</details>
+
+<details open>
 <summary>📦 Marriage&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
 
 **🎯 Supported versions:**
 
-| 2.8.45 |
+| 2.8.58 |
 | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
@@ -194,8 +268,8 @@ A collection of [Morphe](https://morphe.software) patches for apps I use.
 
 **🎯 Supported versions:**
 
-| 3.1.0 |
-| :---: |
+| 3.1.0 | 3.1.1 |
+| :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|

@@ -1,0 +1,260 @@
+# Ludo World (com.tencent.ludosuperstar) - fingerprint set.
+#
+# Mirrors the Kotlin Fingerprint objects in:
+#   patches/src/main/kotlin/app/franticg33k/patches/ludosuperstar/shared/Fingerprints.kt
+#
+# Verified against 2.1.10 (versionCode 300007, Aptoide base.apk). Static and packaging verified
+# only: no device or emulator was attached, so nothing here is runtime evidence.
+#
+# The two JavaScript-editing patches (Remove Ads, Remove Analytics / Tracking, Expose GM Tool)
+# do not use dex fingerprints. They edit readable Cocos Creator 2.x bundles by exact unique text
+# anchors in shared/JsText.kt:
+#
+#   - assets/assets/main/index.js
+#       AdsAppCtrl / AdsMiniCtrl reward gates, ITopManager ad bridges,
+#       FirebaseEventTrack / MSDKEventTrack / SNSReport / TSDK facade / ITopManager analytics,
+#       GamePanel.initGMSwitch GM gate.
+#   - assets/src/assets/Script/TSDK/tsdk.js
+#       TSDK notifySNSReport / setupBadJs entry points.
+#
+# Every anchor is asserted to occur exactly once; the already-patched replacement is detected
+# for idempotency and drift throws PatchException. There is no byte offset pin because these are
+# plain UTF-8 text files, not Hermes bytecode or native code.
+#
+# Native bytecode companions:
+#   - Disable Native Ad SDKs: 10 AppActivity ad bridge methods + 8 FacebookAds / InterstitialAds
+#     / BannerAds wrapper init/load/show methods. The wrapper callees are included because
+#     AppActivity.onNewIntent calls FacebookAds.loadAds() and InterstitialAds.loadAds()
+#     directly, bypassing the JS bridge.
+#   - Disable Native Analytics: 4 AppActivity analytics bridges + 6 LudoAnalytics methods.
+#   - Disable Tracking Manifest: manifest meta-data flags and permissions (no dex fingerprint).
+
+package: com.tencent.ludosuperstar
+appName: 'Ludo World'
+version: '2.1.10'
+pinnedVersions: ['2.1.10']
+extracted: apks/extracted/ludosuperstar
+
+fingerprints:
+  # ---- AppActivity native ad bridge (Disable Native Ad SDKs) --------------------------------
+  - name: LudoAppActivityInitAdsFingerprint
+    definingClass: Lorg/cocos2dx/javascript/AppActivity;
+    method: initAds
+    returnType: V
+    parameters: []
+
+  - name: LudoAppActivityInitBannerAdsFingerprint
+    definingClass: Lorg/cocos2dx/javascript/AppActivity;
+    method: initBannerAds
+    returnType: V
+    parameters: []
+
+  - name: LudoAppActivityInitInterstitialAdsFingerprint
+    definingClass: Lorg/cocos2dx/javascript/AppActivity;
+    method: initInterstitialAds
+    returnType: V
+    parameters: []
+
+  - name: LudoAppActivityLoadRewardedVideoAdFingerprint
+    definingClass: Lorg/cocos2dx/javascript/AppActivity;
+    method: loadRewardedVideoAd
+    returnType: V
+    parameters: [Ljava/lang/String;]
+
+  - name: LudoAppActivityOnShowRewardedAdsFingerprint
+    definingClass: Lorg/cocos2dx/javascript/AppActivity;
+    method: onShowRewardedAds
+    returnType: V
+    parameters: []
+
+  - name: LudoAppActivityOnLoadInterstitialAdFingerprint
+    definingClass: Lorg/cocos2dx/javascript/AppActivity;
+    method: onLoadInterstitialAd
+    returnType: V
+    parameters: [Ljava/lang/String;]
+
+  - name: LudoAppActivityOnShowInterstitialAdFingerprint
+    definingClass: Lorg/cocos2dx/javascript/AppActivity;
+    method: onShowInterstitialAd
+    returnType: V
+    parameters: []
+
+  - name: LudoAppActivityOnLoadBannerAd50Fingerprint
+    definingClass: Lorg/cocos2dx/javascript/AppActivity;
+    method: onLoadBannerAd50
+    returnType: V
+    parameters: [Ljava/lang/String;]
+
+  - name: LudoAppActivityOnLoadBannerAd250Fingerprint
+    definingClass: Lorg/cocos2dx/javascript/AppActivity;
+    method: onLoadBannerAd250
+    returnType: V
+    parameters: [Ljava/lang/String;]
+
+  - name: LudoAppActivityOnCloseBannerAdFingerprint
+    definingClass: Lorg/cocos2dx/javascript/AppActivity;
+    method: onCloseBannerAd
+    returnType: V
+    parameters: []
+
+  # ---- Facebook Audience Network wrappers (Disable Native Ad SDKs) --------------------------
+  # AppActivity.onNewIntent calls FacebookAds.loadAds() and InterstitialAds.loadAds() directly,
+  # so stubbing only the AppActivity bridge would still leave a native prefetch path.
+  - name: LudoFacebookAdsInitFingerprint
+    definingClass: Lorg/cocos2dx/javascript/RewardedAd/FacebookAds;
+    method: initAds
+    returnType: V
+    parameters: [Lorg/cocos2dx/javascript/AppActivity;, Ljava/lang/String;]
+
+  - name: LudoFacebookAdsLoadFingerprint
+    definingClass: Lorg/cocos2dx/javascript/RewardedAd/FacebookAds;
+    method: loadAds
+    returnType: V
+    parameters: []
+
+  - name: LudoFacebookAdsShowFingerprint
+    definingClass: Lorg/cocos2dx/javascript/RewardedAd/FacebookAds;
+    method: showAds
+    returnType: V
+    parameters: []
+
+  - name: LudoInterstitialAdsInitFingerprint
+    definingClass: Lorg/cocos2dx/javascript/InterstitialAd/InterstitialAds;
+    method: initAds
+    returnType: V
+    parameters: [Lorg/cocos2dx/javascript/AppActivity;, Ljava/lang/String;]
+
+  - name: LudoInterstitialAdsLoadFingerprint
+    definingClass: Lorg/cocos2dx/javascript/InterstitialAd/InterstitialAds;
+    method: loadAds
+    returnType: V
+    parameters: []
+
+  - name: LudoInterstitialAdsShowFingerprint
+    definingClass: Lorg/cocos2dx/javascript/InterstitialAd/InterstitialAds;
+    method: showAds
+    returnType: V
+    parameters: []
+
+  - name: LudoBannerAdsInitFingerprint
+    definingClass: Lorg/cocos2dx/javascript/BannerAd/BannerAds;
+    method: initAds
+    returnType: V
+    parameters: [Lorg/cocos2dx/javascript/AppActivity;, Ljava/lang/String;]
+
+  - name: LudoBannerAdsLoadFingerprint
+    definingClass: Lorg/cocos2dx/javascript/BannerAd/BannerAds;
+    method: loadAds
+    returnType: V
+    parameters: [Ljava/lang/String;]
+
+  # ---- AppActivity native analytics bridges (Disable Native Analytics) --------------------
+  - name: LudoAppActivityEventTrackingFingerprint
+    definingClass: Lorg/cocos2dx/javascript/AppActivity;
+    method: EventTracking
+    returnType: V
+    parameters: [Ljava/lang/String;, Ljava/lang/String;]
+
+  - name: LudoAppActivityMsdkEventReportFingerprint
+    definingClass: Lorg/cocos2dx/javascript/AppActivity;
+    method: MSDKEventReport
+    returnType: V
+    parameters: [Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;]
+
+  - name: LudoAppActivitySetScreenNameFingerprint
+    definingClass: Lorg/cocos2dx/javascript/AppActivity;
+    method: SetScreenName
+    returnType: V
+    parameters: [Ljava/lang/String;]
+
+  - name: LudoAppActivitySetUserPropertyFingerprint
+    definingClass: Lorg/cocos2dx/javascript/AppActivity;
+    method: SetUserProperty
+    returnType: V
+    parameters: [Ljava/lang/String;]
+
+  # ---- LudoAnalytics Firebase / IMSDK implementation (Disable Native Analytics) -----------
+  - name: LudoAnalyticsFirebaseSetEventFingerprint
+    definingClass: Lorg/cocos2dx/javascript/Analytics/LudoAnalytics;
+    method: FirebaseSetEvent
+    returnType: V
+    parameters: [Landroid/app/Activity;, Ljava/lang/String;, Ljava/lang/String;]
+
+  - name: LudoAnalyticsFirebaseSetScreenNameFingerprint
+    definingClass: Lorg/cocos2dx/javascript/Analytics/LudoAnalytics;
+    method: FirebaseSetScreenName
+    returnType: V
+    parameters: [Landroid/app/Activity;, Ljava/lang/String;]
+
+  - name: LudoAnalyticsFirebaseUserPropertyFingerprint
+    definingClass: Lorg/cocos2dx/javascript/Analytics/LudoAnalytics;
+    method: FirebaseUserProperty
+    returnType: V
+    parameters: [Landroid/app/Activity;, Ljava/lang/String;, Ljava/lang/String;]
+
+  - name: LudoAnalyticsFirstReportFingerprint
+    definingClass: Lorg/cocos2dx/javascript/Analytics/LudoAnalytics;
+    method: FirstReport
+    returnType: V
+    parameters: [Landroid/app/Activity;]
+
+  - name: LudoAnalyticsMsdkEventReportFingerprint
+    definingClass: Lorg/cocos2dx/javascript/Analytics/LudoAnalytics;
+    method: MSDKEventReport
+    returnType: V
+    parameters: [Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;]
+
+  - name: LudoAnalyticsMsdkInitAnalyticsFingerprint
+    definingClass: Lorg/cocos2dx/javascript/Analytics/LudoAnalytics;
+    method: MSDKInitAnalytics
+    returnType: V
+    parameters: [Landroid/app/Activity;]
+
+compiledLiterals:
+  - fingerprint: LudoAppActivityInitAdsFingerprint
+    literals:
+      - Lorg/cocos2dx/javascript/AppActivity;
+  - fingerprint: LudoFacebookAdsInitFingerprint
+    literals:
+      - Lorg/cocos2dx/javascript/RewardedAd/FacebookAds;
+  - fingerprint: LudoInterstitialAdsInitFingerprint
+    literals:
+      - Lorg/cocos2dx/javascript/InterstitialAd/InterstitialAds;
+  - fingerprint: LudoBannerAdsInitFingerprint
+    literals:
+      - Lorg/cocos2dx/javascript/BannerAd/BannerAds;
+  - fingerprint: LudoAnalyticsFirebaseSetEventFingerprint
+    literals:
+      - Lorg/cocos2dx/javascript/Analytics/LudoAnalytics;
+  - fingerprint: RemoveAdsPatch
+    literals:
+      - AdsAppCtrl.showAds reward gate
+      - "a.showAds = function(t, a, i) {"
+      - "void 0 !== a && a();"
+      - "AdsAppCtrl.isLoaded"
+      - "AdsMiniCtrl.showAds reward gate"
+      - "ITopManager.initAds"
+      - "ITopManager.onShowInterstitialAd (bridge guard)"
+  - fingerprint: RemoveAnalyticsPatch
+    literals:
+      - "FirebaseEventTrack.EventReport (JS no-op)"
+      - "e.EventReport = function(e, t, a) {"
+      - "SNSReport.localGameReport (JS no-op)"
+      - "TsdkFacade.setupBadJsInit (JS no-op)"
+      - "TSDK lE.notifySNSReport (JS no-op)"
+      - "tsdk.TSCore.prototype.notifySNSReport = function(t, e) {"
+      - "tsdk.TSPlatAPI.prototype.setupBadJs = function(t) {"
+  - fingerprint: ExposeGmToolPatch
+    literals:
+      - "this.changeGMToolStatus(r && c && o);"
+      - "this.changeGMToolStatus(!0);"
+  - fingerprint: DisableTrackingManifestPatch
+    literals:
+      - firebase_analytics_collection_enabled
+      - firebase_crashlytics_collection_enabled
+      - google_analytics_adid_collection_enabled
+      - google_analytics_ssaid_collection_enabled
+      - android.permission.READ_PHONE_STATE
+      - android.permission.READ_LOGS
+      - com.google.android.gms.permission.AD_ID
+      - com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE

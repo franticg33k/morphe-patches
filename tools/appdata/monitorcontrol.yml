@@ -18,8 +18,8 @@
 
 package: jp.co.sony.playmemoriesmobile.proremote
 appName: Monitor & Control
-version: "3.1.0"
-pinnedVersions: ["3.1.0"]
+version: "3.1.1"
+pinnedVersions: ["3.1.0", "3.1.1"]
 extracted: apks/extracted/monitorcontrol
 
 fingerprints:

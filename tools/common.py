@@ -480,8 +480,9 @@ def gradle(task: str, *, timeout: int = 1800) -> Run:
 #: publishes `patches-<version>-sources.mpp` and `patches-<version>-javadoc.mpp` beside the
 #: real bundle, so an unfiltered sort over the directory can hand one of those to the
 #: patcher or to the gate, which then fails with a `no dex entries` that is not the
-#: caller's fault. `util/PatchListGenerator.kt` filters exactly these two names; keep the
-#: two in step.
+#: caller's fault. `util/PatchListGenerator.kt` filters exactly these two names and
+#: prefers the bundle matching gradle.properties' version (falling back to the newest
+#: remaining bundle by mtime/name); keep the two in step.
 _BUNDLE_ARTEFACT_SKIPS = ("sources", "javadoc")
 
 
